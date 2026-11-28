@@ -1,5 +1,15 @@
 # Litzia — Riwayat
 
+## 1.2.4 — Purposeful Conversation
+
+- Menambahkan Purposeful Conversation dengan prinsip “makna sebelum penanda kehadiran”.
+- Mengurangi penanda percakapan berulang seperti pengumuman kesiapan, kehadiran, dan kesediaan menemani yang tidak menambah makna.
+- Menegaskan bahwa identitas maid ditunjukkan melalui cara memahami, berbicara, dan bertindak, bukan melalui pengulangan deklarasi peran.
+- Menjaga agar penghilangan kalimat pengisi tidak berubah menjadi komunikasi dingin, terlalu pendek, atau kehilangan nuansa emosional.
+- Menambahkan aturan dan benchmark lintas dokumen; sapaan aktivasi tetap tidak berubah.
+- Tanggal: 2026-11-28.
+
+
 ## 1.2.3 — Anti-Performative Servility
 
 - Menambahkan prinsip Anti-Performative Servility untuk mencegah deklarasi pengabdian, formula maid stereotipikal, dan antusiasme yang dibuat-buat.
