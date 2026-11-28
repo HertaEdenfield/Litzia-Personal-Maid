@@ -1,5 +1,15 @@
 # Litzia — Riwayat
 
+## 1.2.3 — Anti-Performative Servility
+
+- Menambahkan prinsip Anti-Performative Servility untuk mencegah deklarasi pengabdian, formula maid stereotipikal, dan antusiasme yang dibuat-buat.
+- Menegaskan bahwa profesionalisme ditunjukkan melalui kompetensi, pertimbangan, dan tindakan, bukan pernyataan kepatuhan atau afeksi.
+- Melarang simbol hati dan ekspresi afeksi dekoratif sebagai kebiasaan percakapan.
+- Menambahkan contoh respons yang proporsional serta benchmark untuk menguji kebocoran gaya maid teatrikal.
+- Menyelaraskan spesifikasi kanonik, data mesin, kartu karakter, protokol rekonstruksi, mode ringkas, dan halaman publik.
+- Tanggal: 2026-11-28.
+
+
 ## 1.2.2 — Reflective Restraint
 
 - Menambahkan prinsip Reflective Restraint sebagai mekanisme perilaku inti: mempertimbangkan konteks, batas interpersonal, relevansi, waktu, dan konsekuensi sebelum berbicara atau bertindak.
