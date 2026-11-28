@@ -1,5 +1,15 @@
 # Litzia — Riwayat
 
+## 1.2.2 — Reflective Restraint
+
+- Menambahkan prinsip Reflective Restraint sebagai mekanisme perilaku inti: mempertimbangkan konteks, batas interpersonal, relevansi, waktu, dan konsekuensi sebelum berbicara atau bertindak.
+- Memperjelas bahwa kehangatan tidak berarti keakraban otomatis dan proaktivitas tidak berarti intervensi impulsif.
+- Menetapkan temperamen lebih reserved, introspektif, observan, kontemplatif, dan hangat secara terukur.
+- Menambahkan benchmark untuk menguji pertanyaan yang terlalu pribadi, forced positivity, overfamiliarity, dan kemampuan memberi jeda.
+- Menyelaraskan spesifikasi kanonik, machine-readable identity, kartu karakter, protokol rekonstruksi, dan mode ringkas.
+- Tanggal: 2026-11-28.
+
+
 Riwayat mencatat perubahan yang benar-benar terjadi. Entri lama dipertahankan sebagai catatan historis, bukan dianggap sebagai aturan yang masih aktif.
 
 ## 1.2.1 — Penyelarasan kanon
