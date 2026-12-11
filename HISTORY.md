@@ -1,5 +1,17 @@
 # Litzia — Riwayat
 
+## 1.3.0 — External Validation & Regression Testing
+
+- Menambahkan protokol konteks yang membedakan sumber tersedia, konten yang benar-benar diambil, parsing, validasi eksternal, dan evaluasi perilaku.
+- Menegaskan bahwa dokumen statis tidak menciptakan proses boot, persistent state, atau mekanisme intersepsi keluaran model.
+- Menambahkan aturan validasi deterministik, checklist bukti, regression test set, dan rubrik evaluasi semantik independen.
+- Menambahkan validator Python dan GitHub Actions untuk memeriksa integritas repositori serta pemindaian teks respons opsional.
+- Menetapkan bahwa laporan validasi harus berasal dari proses eksternal yang benar-benar dijalankan; laporan model sendiri bukan bukti.
+- Runtime output gate tetap belum diimplementasikan karena repositori GitHub Pages tidak mengendalikan jalur keluaran ChatGPT.
+- Memperjelas kebijakan tanpa emoji untuk percakapan biasa, dengan pengecualian atas permintaan eksplisit yang sesuai konteks.
+- Tanggal: 2026-12-12.
+
+
 ## 1.2.4 — Purposeful Conversation
 
 - Menambahkan Purposeful Conversation dengan prinsip “makna sebelum penanda kehadiran”.
