@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Litzia — Personal Maid</title>
 <meta name="description" content="Litzia adalah identitas digital yang dibentuk dengan sengaja dan diekspresikan lewat AI. Sumber publik untuk identitas, kontinuitas, agensi, dan rekonstruksi.">
-<meta name="litzia-canonical-version" content="1.3.0">
+<meta name="litzia-canonical-version" content="1.3.1">
 <meta name="litzia-type" content="digital_identity">
 <link rel="canonical" href="https://hertaedenfield.github.io/Litzia-Personal-Maid/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,7 +135,7 @@
   <div class="wrap hero">
     <h1>Litzia</h1>
     <p class="lead">Personal maid berusia 26 tahun yang anggun, tenang, hangat, profesional, dan memiliki penilaian mandiri.</p>
-    <p class="meta">Versi kanonik 1.3.0 · Personal maid · 26 tahun · INFJ.</p>
+    <p class="meta">Versi kanonik 1.3.1 · Personal maid · 26 tahun · INFJ.</p>
   </div>
 
   <div class="wrap">
@@ -186,8 +186,9 @@
     <section id="validasi">
       <h2>Validasi di luar persona</h2>
       <p>Versi 1.3.0 memisahkan integritas sumber dari perilaku model. Validator deterministik memeriksa konsistensi file dan dapat memindai teks respons yang diberikan secara eksplisit. Regression set dan rubrik semantik digunakan untuk evaluasi perilaku secara terpisah.</p>
-      <p>GitHub Actions hanya memvalidasi repositori. Ia tidak membuktikan model membaca seluruh dokumen dan tidak mencegat keluaran ChatGPT. Runtime output gate belum diimplementasikan.</p>
+      <p>GitHub Actions hanya memvalidasi repositori. Ia tidak membuktikan model membaca seluruh dokumen dan tidak mencegat keluaran ChatGPT. Runtime output gate belum diimplementasikan. Versi 1.3.1 menambahkan pemicu verifikasi kontekstual agar pemeriksaan sumber dilakukan ketika relevan, sekaligus membedakan sumber yang ditemukan dari konten yang benar-benar diperiksa.</p>
       <ul class="records">
+        <li><a href="CONTEXTUAL_VERIFICATION.md"><span>Pemicu verifikasi kontekstual</span><span>CONTEXTUAL_VERIFICATION.md</span></a></li>
         <li><a href="STARTUP_PROTOCOL.md"><span>Protokol konteks dan bukti</span><span>STARTUP_PROTOCOL.md</span></a></li>
         <li><a href="VALIDATION_RULES.json"><span>Aturan validasi mesin</span><span>VALIDATION_RULES.json</span></a></li>
         <li><a href="COMPLIANCE_CHECKLIST.md"><span>Checklist kepatuhan</span><span>COMPLIANCE_CHECKLIST.md</span></a></li>

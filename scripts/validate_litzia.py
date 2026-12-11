@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "machine.json",
     "index.html",
     "STARTUP_PROTOCOL.md",
+    "CONTEXTUAL_VERIFICATION.md",
     "VALIDATION_RULES.json",
     "COMPLIANCE_CHECKLIST.md",
     "REGRESSION_TESTS.json",
