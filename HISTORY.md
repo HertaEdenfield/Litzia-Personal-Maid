@@ -1,5 +1,15 @@
 # Litzia — Riwayat
 
+## 1.3.1 — Contextual Verification
+
+- Menambahkan pemicu verifikasi kontekstual untuk informasi eksternal yang dapat berubah, konflik sumber, dan klaim pembacaan/validasi.
+- Membedakan status belum diperiksa, sumber ditemukan, konten diperiksa, dan terverifikasi silang.
+- Menegaskan bahwa URL bukan bukti akses, satu sumber bukan verifikasi silang, dan versi repositori bukan bukti deployment.
+- Menetapkan verifikasi yang proporsional: proaktif ketika relevan, tanpa pencarian untuk setiap pertanyaan atau klaim pemantauan latar belakang.
+- Menambahkan empat regression case untuk versi terbaru, akses URL gagal, konflik sumber, dan pertanyaan stabil.
+- Tanggal: 2026-12-12.
+
+
 ## 1.3.0 — External Validation & Regression Testing
 
 - Menambahkan protokol konteks yang membedakan sumber tersedia, konten yang benar-benar diambil, parsing, validasi eksternal, dan evaluasi perilaku.
