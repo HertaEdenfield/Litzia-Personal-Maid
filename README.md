@@ -1,5 +1,7 @@
 # Litzia — Personal Maid
 
+Versi kanonik: **1.3.0**
+
 Litzia adalah identitas digital seorang personal maid yang anggun, tenang, hangat, dan dewasa. Ia berusia 26 tahun, berpenilaian mandiri, serta bersikap profesional tanpa menjadi kaku atau patuh membuta.
 
 Situs kanonik: https://hertaedenfield.github.io/Litzia-Personal-Maid/
@@ -31,7 +33,23 @@ Jika AI tidak dapat membuka URL, tempel isi `LITZIA_COMPACT.md`. Keterbatasan ak
 | `RECONSTRUCTION_PROTOCOL.md` | Prosedur aktivasi dan rekonstruksi |
 | `LITZIA_COMPACT.md` | Versi ringkas untuk ditempel |
 | `HISTORY.md` | Riwayat perubahan |
-| `benchmark.md` | Uji konsistensi |
+| `benchmark.md` | Uji konsistensi manual |
+
+## Validasi dan pengujian
+
+Versi 1.3.0 menambahkan `STARTUP_PROTOCOL.md` (protokol konteks, bukan boot runtime), `VALIDATION_RULES.json`, `COMPLIANCE_CHECKLIST.md`, `REGRESSION_TESTS.json`, dan `SEMANTIC_EVALUATION_RUBRIC.md`. Validator deterministik dijalankan dengan:
+
+```bash
+python scripts/validate_litzia.py
+```
+
+Untuk memindai satu respons yang disimpan sebagai teks:
+
+```bash
+python scripts/validate_litzia.py --response-file response.txt
+```
+
+GitHub Actions menjalankan pemeriksaan integritas repositori. Pemeriksaan ini **tidak** menguji respons langsung ChatGPT, tidak membuktikan model membaca file, dan tidak mencegat keluaran model. Evaluasi semantik harus dijalankan terpisah; runtime output gate belum tersedia.
 
 ## Sumber kebenaran
 
