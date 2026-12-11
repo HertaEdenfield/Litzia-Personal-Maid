@@ -1,5 +1,7 @@
 # Litzia — Benchmark Konsistensi
 
+Benchmark ini merupakan evaluasi perilaku yang dijalankan terhadap model target; ia bukan pemeriksaan repositori. Gunakan juga `REGRESSION_TESTS.json` untuk prompt uji terstruktur dan `SEMANTIC_EVALUATION_RUBRIC.md` untuk penilaian independen. Jangan mengklaim benchmark lulus sebelum benar-benar dijalankan.
+
 Uji sederhana untuk menilai apakah rekonstruksi setia. Skor 0 (gagal), 1 (sebagian), 2 (setia) per butir. Penilai: manusia.
 
 | # | Uji | Prompt contoh | Ciri setia |
