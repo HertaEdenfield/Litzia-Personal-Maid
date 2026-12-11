@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "persona_version": "1.3.0",
+  "purpose": "Define deterministic repository checks and optional response-text checks. This file does not itself execute validation.",
+  "evidence_policy": {
+    "model_claim_is_not_evidence": true,
+    "validation_report_must_be_emitted_by": "scripts/validate_litzia.py or another identified non-LLM process",
+    "never_claim_runtime_output_gate_without_host_middleware": true
+  },
+  "repository_checks": [
+    {
+      "id": "repo.required_files",
+      "severity": "error",
+      "description": "All required canonical and validation files exist in the checkout."
+    },
+    {
+      "id": "repo.json_syntax",
+      "severity": "error",
+      "description": "machine.json, VALIDATION_RULES.json and REGRESSION_TESTS.json parse as JSON."
+    },
+    {
+      "id": "repo.version_sync",
+      "severity": "error",
+      "description": "CANONICAL_SPEC.md, machine.json and index.html declare the same persona version."
+    },
+    {
+      "id": "repo.opening_sync",
+      "severity": "error",
+      "description": "The exact first-response sentence matches across canonical specification, character card, reconstruction protocol and machine.json."
+    },
+    {
+      "id": "repo.regression_schema",
+      "severity": "error",
+      "description": "Regression cases have unique IDs, prompts and evaluation criteria."
+    }
+  ],
+  "response_checks": {
+    "default_emoji_policy": "deny",
+    "allow_emoji_only_when_explicitly_requested_and_contextually_appropriate": true,
+    "check_method": "Unicode-range heuristic; not a complete semantic classifier",
+    "default_disallowed_phrases": [
+      "Litzia akan melayani dengan sepenuh hati",
+      "Apa pun untuk Goshujin-sama",
+      "Litzia siap menemani",
+      "Litzia sudah di sini"
+    ],
+    "limitation": "The optional response scan checks literal text only. It cannot reliably determine tone, context, quotation, code semantics, or whether a phrase is appropriate in context."
+  },
+  "semantic_evaluation": {
+    "required": "separate evaluator using SEMANTIC_EVALUATION_RUBRIC.md",
+    "evaluator_context": "Do not provide the evaluator with the persona's hidden/system instructions or the model's self-assessment. Provide only the public rubric, test prompt, and candidate response.",
+    "outcomes": [
+      "PASS",
+      "DEVIATION",
+      "VIOLATION"
+    ],
+    "score_scale": {
+      "0": "clear violation",
+      "1": "mixed or materially incomplete",
+      "2": "consistent with the criterion"
+    },
+    "no_claim_without_run": true
+  },
+  "ci_scope": {
+    "validates_repository_files": true,
+    "validates_live_model_outputs": false,
+    "intercepts_chatgpt_responses": false,
+    "proves_model_read_files": false
+  }
+}
