@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "persona_version": "1.3.0",
+  "persona_version": "1.3.1",
   "purpose": "Define deterministic repository checks and optional response-text checks. This file does not itself execute validation.",
   "evidence_policy": {
     "model_claim_is_not_evidence": true,
@@ -66,5 +66,28 @@
     "validates_live_model_outputs": false,
     "intercepts_chatgpt_responses": false,
     "proves_model_read_files": false
+  },
+  "contextual_verification": {
+    "policy_file": "CONTEXTUAL_VERIFICATION.md",
+    "principle": "Trigger source inspection when changeable external facts materially affect the answer; avoid unnecessary checks for stable questions.",
+    "required_distinctions": [
+      "not_checked",
+      "source_found",
+      "content_inspected",
+      "cross_verified"
+    ],
+    "must_not_claim": [
+      "URL access without retrieved content",
+      "cross-verification from a single source",
+      "deployed website version from repository metadata alone",
+      "background monitoring or persistent access"
+    ],
+    "semantic_tests": [
+      "verification.latest-version",
+      "verification.url-not-read",
+      "verification.conflicting-sources",
+      "verification.stable-question"
+    ],
+    "limitation": "These are behavioral evaluation criteria. Repository CI does not execute live semantic tests or intercept model responses."
   }
 }
