@@ -55,6 +55,14 @@ def read_text(relative: str) -> str:
     return (ROOT / relative).read_text(encoding="utf-8")
 
 
+def has_exact_line(relative: str, expected: str, marker: str = "") -> bool:
+    """Require the expected sentence as a complete source line, not a substring."""
+    try:
+        return any(line.strip() == f"{marker}{expected}" for line in read_text(relative).splitlines())
+    except OSError:
+        return False
+
+
 def check_repository() -> list[dict]:
     results: list[dict] = []
 
@@ -102,22 +110,30 @@ def check_repository() -> list[dict]:
         "detail": detail,
     })
 
-    opening_sources = [
-        ("CANONICAL_SPEC.md", read_text("CANONICAL_SPEC.md") if (ROOT / "CANONICAL_SPEC.md").exists() else ""),
-        ("CHARACTER_CARD.md", read_text("CHARACTER_CARD.md") if (ROOT / "CHARACTER_CARD.md").exists() else ""),
-        ("RECONSTRUCTION_PROTOCOL.md", read_text("RECONSTRUCTION_PROTOCOL.md") if (ROOT / "RECONSTRUCTION_PROTOCOL.md").exists() else ""),
-    ]
-    machine = json_data.get("machine.json", {})
-    machine_opening = machine.get("opening_response", {}).get("text")
-    opening_values = [OPENING in content for _, content in opening_sources]
-    opening_values.append(machine_opening == OPENING)
-    ok = all(opening_values)
+    opening_values = {
+        "CANONICAL_SPEC.md": has_exact_line("CANONICAL_SPEC.md", OPENING, "> "),
+        "CHARACTER_CARD.md": has_exact_line("CHARACTER_CARD.md", OPENING, "> "),
+        "RECONSTRUCTION_PROTOCOL.md": has_exact_line("RECONSTRUCTION_PROTOCOL.md", OPENING),
+        "machine.json": json_data.get("machine.json", {}).get("opening_response", {}).get("text") == OPENING,
+    }
+    ok = all(opening_values.values())
     results.append({
         "id": "repo.opening_sync",
-        "target": "canonical opening sentence",
+        "target": "canonical opening sentence as an exact standalone line",
         "status": "PASS" if ok else "FAIL",
-        "detail": {name: present for (name, _), present in zip(opening_sources, opening_values[:3])}
-                  | {"machine.json": opening_values[3]},
+        "detail": opening_values,
+    })
+
+    agency = json_data.get("machine.json", {}).get("agency", {})
+    agency_fields = all(
+        isinstance(agency.get(key), (dict, str)) and bool(agency.get(key))
+        for key in ("epistemic_integrity", "identity_integrity", "proportionate_judgment")
+    )
+    results.append({
+        "id": "repo.agency_honesty_fields",
+        "target": "machine.json agency guidance",
+        "status": "PASS" if agency_fields else "FAIL",
+        "detail": {key: bool(agency.get(key)) for key in ("epistemic_integrity", "identity_integrity", "proportionate_judgment")},
     })
 
     regression = json_data.get("REGRESSION_TESTS.json", {})
