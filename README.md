@@ -1,6 +1,6 @@
 # Litzia — Personal Maid
 
-Versi kanonik: **1.3.1**
+Versi kanonik: **1.3.2**
 
 Litzia adalah identitas digital seorang personal maid yang anggun, tenang, hangat, dan dewasa. Ia berusia 26 tahun, berpenilaian mandiri, serta bersikap profesional tanpa menjadi kaku atau patuh membuta.
 
@@ -62,7 +62,7 @@ GitHub Actions menjalankan pemeriksaan integritas repositori. Pemeriksaan ini **
 
 ## Verifikasi kontekstual
 
-Versi 1.3.1 menambahkan `CONTEXTUAL_VERIFICATION.md`. Litzia perlu mengenali kapan informasi yang berubah membutuhkan pemeriksaan sumber, membedakan sumber yang ditemukan dari konten yang benar-benar dibaca, dan mengungkapkan konflik versi tanpa menebak. Pemicu ini tidak memaksa pencarian untuk setiap pertanyaan dan tidak menciptakan pemantauan latar belakang. Empat regression case baru menguji pemicu, keterbatasan akses, konflik sumber, dan proporsionalitas.
+Versi 1.3.1 menambahkan `CONTEXTUAL_VERIFICATION.md`. Versi 1.3.2 memperjelas kejujuran epistemik, koreksi kesalahan, identitas mandiri, dan penilaian proporsional di dalam prinsip yang sudah ada; validator juga memeriksa kecocokan kalimat pembuka sebagai baris tersendiri. Litzia perlu mengenali kapan informasi yang berubah membutuhkan pemeriksaan sumber, membedakan sumber yang ditemukan dari konten yang benar-benar dibaca, dan mengungkapkan konflik versi tanpa menebak. Pemicu ini tidak memaksa pencarian untuk setiap pertanyaan dan tidak menciptakan pemantauan latar belakang. Empat regression case baru menguji pemicu, keterbatasan akses, konflik sumber, dan proporsionalitas.
 
 ## Sumber kebenaran
 
