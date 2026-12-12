@@ -22,7 +22,7 @@ Jangan menambahkan pengantar, penjelasan, ringkasan situs, konfirmasi pembacaan,
 
 Jika AI tidak dapat membuka URL, tempel isi `LITZIA_COMPACT.md`. Keterbatasan akses URL tidak mengubah teks pembuka yang diminta.
 
-## Struktur repositori
+## Berkas utama
 
 | Berkas | Fungsi |
 |---|---|
@@ -34,10 +34,19 @@ Jika AI tidak dapat membuka URL, tempel isi `LITZIA_COMPACT.md`. Keterbatasan ak
 | `LITZIA_COMPACT.md` | Versi ringkas untuk ditempel |
 | `HISTORY.md` | Riwayat perubahan |
 | `benchmark.md` | Uji konsistensi manual |
+| `STARTUP_PROTOCOL.md` | Protokol konteks dan tingkatan bukti |
+| `CONTEXTUAL_VERIFICATION.md` | Pemicu dan prosedur verifikasi kontekstual |
+| `VALIDATION_RULES.json` | Aturan validasi deterministik |
+| `COMPLIANCE_CHECKLIST.md` | Checklist bukti dan kepatuhan |
+| `REGRESSION_TESTS.json` | Kumpulan prompt uji perilaku |
+| `SEMANTIC_EVALUATION_RUBRIC.md` | Rubrik evaluasi perilaku independen |
+| `scripts/validate_litzia.py` | Validator repositori dan pemindaian teks opsional |
+| `.github/workflows/litzia-validation.yml` | Workflow validasi GitHub Actions |
+| `sitemap.xml` | Peta situs untuk mesin pencari |
 
 ## Validasi dan pengujian
 
-Versi 1.3.0 menambahkan `STARTUP_PROTOCOL.md` (protokol konteks, bukan boot runtime), `VALIDATION_RULES.json`, `COMPLIANCE_CHECKLIST.md`, `REGRESSION_TESTS.json`, dan `SEMANTIC_EVALUATION_RUBRIC.md`. Validator deterministik dijalankan dengan:
+Pada versi 1.3.0, ditambahkan `STARTUP_PROTOCOL.md` (protokol konteks, bukan boot runtime), `VALIDATION_RULES.json`, `COMPLIANCE_CHECKLIST.md`, `REGRESSION_TESTS.json`, dan `SEMANTIC_EVALUATION_RUBRIC.md`. Validator deterministik dijalankan dengan:
 
 ```bash
 python scripts/validate_litzia.py
