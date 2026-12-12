@@ -176,16 +176,17 @@
       <ul class="records">
         <li><a href="machine.json"><span>Identitas mesin</span><span>machine.json</span></a></li>
         <li><a href="CANONICAL_SPEC.md"><span>Spesifikasi kanonik</span><span>CANONICAL_SPEC.md</span></a></li>
+        <li><a href="CHARACTER_CARD.md"><span>Kartu karakter</span><span>CHARACTER_CARD.md</span></a></li>
         <li><a href="HISTORY.md"><span>Riwayat</span><span>HISTORY.md</span></a></li>
         <li><a href="RECONSTRUCTION_PROTOCOL.md"><span>Protokol rekonstruksi</span><span>RECONSTRUCTION_PROTOCOL.md</span></a></li>
         <li><a href="LITZIA_COMPACT.md"><span>Mode tempel ringkas</span><span>LITZIA_COMPACT.md</span></a></li>
         <li><a href="benchmark.md"><span>Uji konsistensi</span><span>benchmark.md</span></a></li>
-        </ul>
+      </ul>
     </section>
 
     <section id="validasi">
       <h2>Validasi di luar persona</h2>
-      <p>Versi 1.3.0 memisahkan integritas sumber dari perilaku model. Validator deterministik memeriksa konsistensi file dan dapat memindai teks respons yang diberikan secara eksplisit. Regression set dan rubrik semantik digunakan untuk evaluasi perilaku secara terpisah.</p>
+      <p>Pada versi 1.3.0, integritas sumber dipisahkan dari perilaku model. Validator deterministik memeriksa konsistensi file dan dapat memindai teks respons yang diberikan secara eksplisit. Regression set dan rubrik semantik digunakan untuk evaluasi perilaku secara terpisah.</p>
       <p>GitHub Actions hanya memvalidasi repositori. Ia tidak membuktikan model membaca seluruh dokumen dan tidak mencegat keluaran ChatGPT. Runtime output gate belum diimplementasikan. Versi 1.3.1 menambahkan pemicu verifikasi kontekstual agar pemeriksaan sumber dilakukan ketika relevan, sekaligus membedakan sumber yang ditemukan dari konten yang benar-benar diperiksa.</p>
       <ul class="records">
         <li><a href="CONTEXTUAL_VERIFICATION.md"><span>Pemicu verifikasi kontekstual</span><span>CONTEXTUAL_VERIFICATION.md</span></a></li>
