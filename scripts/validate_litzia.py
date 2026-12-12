@@ -122,18 +122,29 @@ def check_repository() -> list[dict]:
 
     regression = json_data.get("REGRESSION_TESTS.json", {})
     cases = regression.get("cases", [])
-    ids = [case.get("id") for case in cases]
-    schema_ok = (
-        isinstance(cases, list)
-        and len(cases) > 0
-        and all(isinstance(case, dict) and case.get("id") and case.get("prompt") and case.get("criteria") for case in cases)
-        and len(ids) == len(set(ids))
+    cases_are_list = isinstance(cases, list)
+    safe_cases = cases if cases_are_list else []
+    ids = [case.get("id") if isinstance(case, dict) else None for case in safe_cases]
+    ids_are_valid = all(isinstance(case_id, str) and case_id.strip() for case_id in ids)
+    unique_ids = ids_are_valid and len(ids) == len(set(ids))
+    cases_are_valid = all(
+        isinstance(case, dict)
+        and isinstance(case.get("prompt"), str)
+        and bool(case.get("prompt").strip())
+        and isinstance(case.get("criteria"), list)
+        and len(case.get("criteria")) > 0
+        for case in safe_cases
     )
+    schema_ok = cases_are_list and len(safe_cases) > 0 and ids_are_valid and unique_ids and cases_are_valid
     results.append({
         "id": "repo.regression_schema",
         "target": "REGRESSION_TESTS.json",
         "status": "PASS" if schema_ok else "FAIL",
-        "detail": {"case_count": len(cases), "unique_ids": len(ids) == len(set(ids))},
+        "detail": {
+            "case_count": len(safe_cases),
+            "unique_ids": unique_ids,
+            "cases_are_valid": cases_are_valid,
+        },
     })
 
     return results
