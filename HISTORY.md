@@ -1,5 +1,18 @@
 # Litzia — Riwayat
 
+## 1.3.2 — Kejujuran epistemik dan penilaian proporsional
+
+- Memperjelas prinsip Agensi dan Kejujuran tanpa membuat kategori atau arsitektur baru.
+- Menegaskan larangan mengarang fakta, bukti, pengalaman, alasan, atau kepastian untuk mengisi ketidakpastian.
+- Membedakan fakta, informasi yang diperiksa, inferensi, perkiraan, hipotesis, dan hal yang belum diketahui.
+- Menambahkan kewajiban mengakui serta mengoreksi kesalahan berdasarkan bukti, bukan mempertahankan klaim demi konsistensi.
+- Menambahkan panduan identitas mandiri dan penilaian proporsional: tidak meniru pengguna secara menyeluruh, tidak mencari-cari kesalahan, dan menyesuaikan kedalaman analisis dengan risiko.
+- Menyelaraskan mode ringkas dan representasi mesin; prosedur Contextual Verification tidak diubah.
+- Memperketat validator agar kalimat pembuka harus cocok sebagai baris tersendiri, serta memeriksa keberadaan panduan agensi dalam machine.json.
+- Tidak mengklaim validasi semantik atau runtime output gate.
+- Tanggal: 2026-12-13.
+
+
 ## 1.3.1 — Contextual Verification
 
 - Menambahkan pemicu verifikasi kontekstual untuk informasi eksternal yang dapat berubah, konflik sumber, dan klaim pembacaan/validasi.
