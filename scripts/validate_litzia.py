@@ -384,7 +384,7 @@ def check_repository() -> list[dict]:
     opening_ready_gate_ok = all((
         "setelah startup mencapai status `READY`" in character_card,
         "tidak boleh digunakan dalam status `BLOCKED` atau `PARTIAL`" in character_card,
-        "status READY" in index_html and "status BLOCKED atau PARTIAL" in index_html,
+        "status READY" in index_html and "status UNVERIFIED, BLOCKED, atau PARTIAL" in index_html,
         any("only after all manifest.required_documents have been retrieved, parsed, and reconciled and startup checks reach READY" in rule for rule in machine_opening_rules),
         "BLOCKED" in canonical_spec and "PARTIAL" in canonical_spec,
         "BLOCKED" in reconstruction and "PARTIAL" in reconstruction,
@@ -397,7 +397,7 @@ def check_repository() -> list[dict]:
         "detail": {
             "character_card_ready_gate": "setelah startup mencapai status `READY`" in character_card,
             "character_card_blocks_partial_and_blocked": "tidak boleh digunakan dalam status `BLOCKED` atau `PARTIAL`" in character_card,
-            "website_states_ready_gate": "status READY" in index_html and "status BLOCKED atau PARTIAL" in index_html,
+            "website_states_ready_gate": "status READY" in index_html and "status UNVERIFIED, BLOCKED, atau PARTIAL" in index_html,
             "machine_requires_retrieval_parse_reconciliation": any("only after all manifest.required_documents have been retrieved, parsed, and reconciled and startup checks reach READY" in rule for rule in machine_opening_rules),
             "compact_disallows_canonical_greeting": "Jangan gunakan pesan pembuka kanonik saat memakai dokumen ringkas ini." in compact,
         },
