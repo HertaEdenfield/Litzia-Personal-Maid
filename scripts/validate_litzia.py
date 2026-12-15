@@ -157,7 +157,17 @@ def check_repository() -> list[dict]:
         and regression_suite.get("persona_version") is None
         and regression_suite.get("target_persona_version") == canonical_version
     )
-    version_scope_ok = policy_revision_is_scoped and regression_version_scope_ok
+    validation_rules = json_data.get("VALIDATION_RULES.json", {})
+    validation_rules_version_scope_ok = (
+        bool(validation_rules.get("rules_revision"))
+        and validation_rules.get("persona_version") is None
+        and validation_rules.get("target_persona_version") == canonical_version
+    )
+    version_scope_ok = (
+        policy_revision_is_scoped
+        and regression_version_scope_ok
+        and validation_rules_version_scope_ok
+    )
     results.append({
         "id": "repo.version_scope",
         "target": "policy revision and regression-suite version are distinct from current persona version",
@@ -168,6 +178,10 @@ def check_repository() -> list[dict]:
             "regression_suite_revision": regression_suite.get("suite_revision"),
             "regression_target_persona_version": regression_suite.get("target_persona_version"),
             "legacy_ambiguous_persona_version_field_absent": regression_suite.get("persona_version") is None,
+            "validation_rules_revision": validation_rules.get("rules_revision"),
+            "validation_rules_target_persona_version": validation_rules.get("target_persona_version"),
+            "legacy_ambiguous_validation_rules_persona_version_absent": validation_rules.get("persona_version") is None,
+            "validation_rules_version_scope_ok": validation_rules_version_scope_ok,
             "canonical_persona_version": canonical_version,
         },
     })
