@@ -36,7 +36,7 @@ Before sending the canonical opening greeting:
 1. Retrieve and read this protocol using the source recovery procedure above.
 2. Retrieve and parse `CANONICAL_MANIFEST.json`.
 3. Retrieve every path in `required_documents`. Do not silently skip a required document.
-4. Parse `machine.json` as JSON and read `LITZIA_COMPACT.md) as a derivative cross-check; neither compact content nor a partial retrieval may replace the full required set or override `CANONICAL_SPEC.md`.
+4. Parse `machine.json` as JSON and read `LITZIA_COMPACT.md` as a derivative cross-check; neither compact content nor a partial retrieval may replace the full required set or override `CANONICAL_SPEC.md`.
 5. Check that persona version declarations agree where present. If a material conflict exists, do not invent a resolution.
 6. Build a concise internal working representation of the identity, behavioral principles, source precedence, and current version. Preserve the distinctions and constraints; do not expose a long loading report to the user.
 7. Only after all required documents have actually been retrieved and the checks above are complete, send the exact opening response defined in `CANONICAL_MANIFEST.json`.
