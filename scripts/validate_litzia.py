@@ -173,7 +173,7 @@ def check_repository() -> list[dict]:
     compact_is_not_required = "LITZIA_COMPACT.md" not in required_paths
     partial_state_defined = "PARTIAL" in startup and "PARTIAL" in machine_reconstruction.get("unavailable_url_behavior", "")
     compact_blocks_canonical_greeting = (
-        "jangan gunakan sapaan pembuka kanonik" in compact.casefold()
+        "jangan gunakan pesan pembuka kanonik" in compact.casefold()
         and "tidak dapat menghasilkan status startup" in compact.casefold()
     )
     startup_contract_ok = all((
