@@ -131,7 +131,7 @@ def check_repository() -> list[dict]:
         manifest.get("opening_response") == OPENING,
         "required_documents" in manifest,
         "READY" in startup and "BLOCKED" in startup,
-        "before sending the canonical opening greeting" in startup,
+        "before sending the canonical opening greeting" in startup.casefold(),
         "STARTUP_PROTOCOL.md" in reconstruction,
         "CANONICAL_MANIFEST.json" in reconstruction,
         "STARTUP_PROTOCOL.md" in readme and "CANONICAL_MANIFEST.json" in readme,
