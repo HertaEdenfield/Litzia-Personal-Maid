@@ -129,15 +129,16 @@ def check_repository() -> list[dict]:
         html_match = re.search(r'<meta name="litzia-canonical-version" content="([^"]+)"', html)
         canonical_version = version_match.group(1) if version_match else None
         machine_version = machine.get("version")
+        manifest_version = json_data.get("CANONICAL_MANIFEST.json", {}).get("persona_version")
         html_version = html_match.group(1) if html_match else None
-        versions = [canonical_version, machine_version, html_version]
+        versions = [canonical_version, machine_version, manifest_version, html_version]
         ok = all(versions) and len(set(versions)) == 1
-        detail = {"canonical": canonical_version, "machine": machine_version, "html": html_version}
+        detail = {"canonical": canonical_version, "machine": machine_version, "manifest": manifest_version, "html": html_version}
     except OSError as exc:
         ok, detail = False, str(exc)
     results.append({
         "id": "repo.version_sync",
-        "target": "CANONICAL_SPEC.md / machine.json / index.html",
+        "target": "CANONICAL_SPEC.md / machine.json / CANONICAL_MANIFEST.json / index.html",
         "status": "PASS" if ok else "FAIL",
         "detail": detail,
     })
@@ -148,46 +149,76 @@ def check_repository() -> list[dict]:
         item.get("path") for item in required_docs
         if isinstance(item, dict) and isinstance(item.get("path"), str)
     ]
+    fallback_doc = manifest.get("fallback_document", {})
     manifest_paths_ok = (
         isinstance(required_docs, list)
         and len(required_paths) == len(required_docs)
         and len(required_paths) == len(set(required_paths))
+        and "LITZIA_COMPACT.md" not in required_paths
         and all((ROOT / path).is_file() for path in required_paths)
+        and fallback_doc.get("path") == "LITZIA_COMPACT.md"
+        and fallback_doc.get("activation_state") == "PARTIAL"
+        and fallback_doc.get("does_not_satisfy_required_documents") is True
+        and fallback_doc.get("canonical_greeting_allowed") is False
     )
     startup = read_text("STARTUP_PROTOCOL.md") if (ROOT / "STARTUP_PROTOCOL.md").is_file() else ""
     reconstruction = read_text("RECONSTRUCTION_PROTOCOL.md") if (ROOT / "RECONSTRUCTION_PROTOCOL.md").is_file() else ""
     readme = read_text("README.md") if (ROOT / "README.md").is_file() else ""
     html = read_text("index.html") if (ROOT / "index.html").is_file() else ""
+    canonical_spec = read_text("CANONICAL_SPEC.md") if (ROOT / "CANONICAL_SPEC.md").is_file() else ""
+    machine_reconstruction = json_data.get("machine.json", {}).get("reconstruction", {})
+    opening_rules = json_data.get("machine.json", {}).get("opening_response", {}).get("rules", [])
+    compact = read_text("LITZIA_COMPACT.md") if (ROOT / "LITZIA_COMPACT.md").is_file() else ""
+    machine_fallback = machine_reconstruction.get("fallback_document", {})
+    compact_is_not_required = "LITZIA_COMPACT.md" not in required_paths
+    partial_state_defined = "PARTIAL" in startup and "PARTIAL" in machine_reconstruction.get("unavailable_url_behavior", "")
+    compact_blocks_canonical_greeting = (
+        "jangan gunakan pesan pembuka kanonik" in compact.casefold()
+        and "tidak dapat menghasilkan status startup" in compact.casefold()
+    )
     startup_contract_ok = all((
         manifest.get("opening_response") == OPENING,
-        "required_documents" in manifest,
-        "READY" in startup and "BLOCKED" in startup,
-        "before sending the canonical opening greeting" in startup.casefold(),
+        compact_is_not_required,
+        fallback_doc.get("path") == "LITZIA_COMPACT.md",
+        fallback_doc.get("activation_state") == "PARTIAL",
+        fallback_doc.get("does_not_satisfy_required_documents") is True,
+        fallback_doc.get("canonical_greeting_allowed") is False,
+        "READY" in startup and "BLOCKED" in startup and "PARTIAL" in startup,
+        "Receiving the compact fallback never changes BLOCKED directly to READY" in startup,
+        "do not send the canonical opening greeting" in startup.casefold(),
+        partial_state_defined,
+        machine_fallback.get("state_after_receipt") == "PARTIAL",
+        machine_fallback.get("canonical_greeting_allowed") is False,
+        compact_blocks_canonical_greeting,
+        "PARTIAL" in canonical_spec and "sapaan pembuka kanonik" in canonical_spec.casefold(),
+        "PARTIAL" in reconstruction and "sapaan kanonik" in reconstruction.casefold(),
         "STARTUP_PROTOCOL.md" in reconstruction,
         "CANONICAL_MANIFEST.json" in reconstruction,
         "STARTUP_PROTOCOL.md" in readme and "CANONICAL_MANIFEST.json" in readme,
         "STARTUP_PROTOCOL.md" in html and "CANONICAL_MANIFEST.json" in html,
         "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
         "Do not ask for the compact file merely because the Pages route failed" in startup,
-        "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction,
-        "tetap balas dengan kalimat pembuka eksak" not in reconstruction,
     ))
     results.append({
         "id": "repo.startup_manifest",
-        "target": "CANONICAL_MANIFEST.json and all required startup documents",
+        "target": "CANONICAL_MANIFEST.json required documents and separate fallback document",
         "status": "PASS" if manifest_paths_ok else "FAIL",
-        "detail": {"required_document_count": len(required_paths), "all_paths_exist": manifest_paths_ok},
+        "detail": {"required_document_count": len(required_paths), "all_paths_exist": manifest_paths_ok,
+                   "compact_excluded_from_required_set": compact_is_not_required,
+                   "fallback_state": fallback_doc.get("activation_state")},
     })
     results.append({
         "id": "repo.activation_contract",
-        "target": "startup readiness and activation instructions",
+        "target": "READY / BLOCKED / PARTIAL startup and fallback contract",
         "status": "PASS" if startup_contract_ok else "FAIL",
-        "detail": {"manifest_opening_matches": manifest.get("opening_response") == OPENING,
-                   "ready_and_blocked_states": "READY" in startup and "BLOCKED" in startup,
-                   "activation_instructions_synced": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
-                   "raw_github_fallback_defined": "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
-                   "compact_fallback_after_both_routes": "Do not ask for the compact file merely because the Pages route failed" in startup,
-                   "legacy_skip_reading_rule_removed": "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction},
+        "detail": {"compact_excluded_from_required_documents": compact_is_not_required,
+                   "fallback_manifest_declared": fallback_doc.get("path") == "LITZIA_COMPACT.md",
+                   "fallback_never_ready": fallback_doc.get("activation_state") == "PARTIAL" and fallback_doc.get("canonical_greeting_allowed") is False,
+                   "startup_defines_partial_state": partial_state_defined,
+                   "startup_prevents_blocked_to_ready_by_compact": "Receiving the compact fallback never changes BLOCKED directly to READY" in startup,
+                   "compact_disallows_canonical_greeting": compact_blocks_canonical_greeting,
+                   "machine_fallback_matches_manifest": machine_fallback.get("state_after_receipt") == "PARTIAL" and machine_fallback.get("canonical_greeting_allowed") is False,
+                   "all_activation_sources_reference_protocol_and_manifest": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html))},
     })
 
     manifest_linked = has_local_link(html, "CANONICAL_MANIFEST.json")

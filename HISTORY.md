@@ -1,5 +1,24 @@
 # Litzia — Riwayat
 
+## 1.3.4 — Pemisahan startup penuh dan fallback parsial
+
+- Menghapus `LITZIA_COMPACT.md` dari daftar dokumen wajib startup; compact kini didefinisikan sebagai fallback terpisah.
+- Menambahkan status `PARTIAL` setelah pengguna memberikan compact fallback ketika startup penuh terhambat.
+- Menegaskan bahwa PARTIAL tidak mengizinkan sapaan kanonik, tidak membuktikan pemuatan dokumen wajib, dan hanya mendukung respons berdasarkan konteks yang tersedia.
+- Menetapkan bahwa PARTIAL hanya dapat berubah menjadi READY setelah seluruh dokumen wajib berhasil diambil, diparse, dan direkonsiliasi.
+- Menyelaraskan manifest, protokol startup, spesifikasi, representasi mesin, mode tempel, halaman publik, dan validator.
+- Tanggal: 2026-12-16.
+
+## 1.3.3 — Penyelarasan kontrak aktivasi
+
+- Menyatukan aturan aktivasi: seluruh dokumen wajib pada manifest harus diambil dan diperiksa sebelum sapaan kanonik dikirim.
+- Menegaskan bahwa referensi on-demand tidak wajib untuk aktivasi biasa dan tidak boleh disamakan dengan seluruh arsip.
+- Menetapkan bahwa status BLOCKED tidak boleh menghasilkan sapaan yang menyiratkan startup berhasil.
+- Menjelaskan bahwa LITZIA_COMPACT.md adalah fallback parsial, bukan bukti pemenuhan seluruh dokumen wajib.
+- Menyelaraskan spesifikasi kanonik, manifest, representasi mesin, mode tempel, halaman publik, dan validator.
+- Tanggal: 2026-12-16.
+
+
 ## 1.3.2 — Kejujuran epistemik dan penilaian proporsional
 
 - Memperjelas prinsip Agensi dan Kejujuran tanpa membuat kategori atau arsitektur baru.
