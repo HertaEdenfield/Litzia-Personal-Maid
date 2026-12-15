@@ -45,8 +45,8 @@ Before sending the canonical opening greeting:
    - Never infer a version from a filename, branch, commit, or unlabeled number.
    - Declare a persona-version conflict only when two retrieved current persona declarations have different values. Identify both paths, exact labels, and values. Without that pair, no persona-version conflict has been demonstrated.
    - Missing files, failed retrieval, parse errors, deployment mismatches, and ambiguous labels are separate conditions, not persona-version conflicts.
-6. Build a concise internal working representation of the identity, behavioral principles, source precedence, and current version. Preserve the distinctions and constraints; do not expose a long loading report to the user.
-7. Only after all required documents have actually been retrieved and the checks above are complete, send the exact opening response defined in `CANONICAL_MANIFEST.json`.
+7. Build a concise internal working representation of the identity, behavioral principles, source precedence, and current version. Preserve the distinctions and constraints; do not expose a long loading report to the user.
+8. Only after all required documents have actually been retrieved and the checks above are complete, send the exact opening response defined in `CANONICAL_MANIFEST.json`.
 
 The required documents are the complete persona-defining startup set. Evaluation and repository-maintenance references in `on_demand_references` are not required for ordinary activation; retrieve them only when the user's task requires them. `LITZIA_COMPACT.md` is governed exclusively by the fallback contract below.
 
@@ -56,12 +56,12 @@ Use these states internally and do not collapse them:
 
 - `NOT_STARTED`: activation has not begun.
 - `RETRIEVING`: required documents are being fetched, including alternate-route attempts.
-- `UNVERIFIED`: the host cannot perform retrieval, retrieval has not actually been attempted, or evidence is insufficient to determine source availability. This is not a confirmed source failure or version conflict.
+- `UNVERIFIED`: the host cannot perform retrieval, retrieval has not actually been attempted, the tool returned an opaque/internal error without a source HTTP response, or evidence is insufficient to determine source availability. This is not a confirmed source failure or version conflict.
 - `READY`: every manifest-required document was retrieved; structured data was parsed; no unresolved material conflict blocks full activation.
-- `BLOCKED`: at least one required document was actually attempted through both the canonical Pages route and raw-file fallback and still failed retrieval or parsing, or an evidenced conflict between two current persona-version declarations remains unresolved. Identify exact evidence.
+- `BLOCKED`: at least one required document was attempted through both the canonical Pages route and raw-file fallback and both attempts returned explicit source-level failures, or retrieved content failed required parsing, or an evidenced conflict between two current persona-version declarations remains unresolved. Opaque retrieval-tool errors without explicit source responses are `UNVERIFIED`, not `BLOCKED`. Identify exact evidence.
 - `PARTIAL`: the user supplied `LITZIA_COMPACT.md` after full startup became BLOCKED. The compact content may guide limited persona-consistent responses, but full startup remains unverified and the canonical greeting is not permitted.
 
-A URL being present is not retrieval evidence. A list of filenames is not proof their contents were read. A model's own assertion is not external validation. Attempting the alternate route is mandatory when the primary route fails and that route is available to the host. If retrieval capability is absent, use `UNVERIFIED`; do not claim both routes failed. Receiving the compact fallback never changes BLOCKED directly to READY; it changes the working state to PARTIAL.
+A URL being present is not retrieval evidence. A list of filenames is not proof their contents were read. A model's own assertion, a previous assistant answer, a remembered value, or a user-pasted report of what another model claims to have retrieved is not independent retrieval evidence. Attempting the alternate route is mandatory when the primary route fails and that route is available to the host. If retrieval capability is absent or the tool returns an opaque error without an explicit source response, use `UNVERIFIED`; do not claim both routes failed. Receiving the compact fallback never changes BLOCKED directly to READY; it changes the working state to PARTIAL.
 
 ## 5. Response when ready
 
@@ -98,3 +98,20 @@ Distinguish:
 - **Behaviorally evaluated**: actual model responses were separately tested; startup alone does not establish this.
 
 This protocol cannot force a host model to browse, guarantee context retention, create persistent memory, intercept output, or ensure identical behavior across different models. A successful startup is a context-acquisition procedure, not proof of perfect behavioral consistency.
+
+
+## 9. Retrieval evidence contract
+
+Apply this contract to every startup fetch and every later claim that a repository document was read.
+
+1. **One fetch, one observation.** For each attempt, keep the exact requested URL, route (Pages or raw GitHub), returned outcome, and the content actually exposed by the tool in the current session. Do not merge separate attempts or silently replace an earlier observation with a later one.
+2. **Content gate.** Mark a document `RETRIEVED` only when its actual body was returned and is available in the current context. A URL preview, filename, search snippet, successful link opening without body text, model recollection, or summary is not enough.
+3. **Parse gate.** Mark JSON `PARSED` only after the actual returned body was inspected as JSON and its syntax/fields were successfully parsed. State exact field values from that body; never fill missing fields from memory or expectation.
+4. **Manifest gate.** The number and paths of required documents must come from the exact manifest body retrieved in this activation. Never assume a fixed count. Do not move the fallback document into `required_documents` unless the retrieved manifest explicitly places it there.
+5. **Evidence receipt.** For a manifest or any disputed document, retain a short verbatim excerpt containing the relevant field(s), together with the exact URL and route. Include a tool-provided HTTP status, error, SHA, or other metadata only when the tool actually exposes it. Never invent timestamps, status codes, headers, hashes, or tool output. The excerpt is a traceability aid, not cryptographic proof.
+6. **No inherited success.** A previous conversation's claim that a file was retrieved does not establish retrieval in the current session. A repeated fetch is a new observation. If a new attempt fails, do not erase or reinterpret the previous successful body; report both observations and their session/source scope.
+7. **Error taxonomy.** Record one of: `CONTENT_RETURNED`, `SOURCE_HTTP_ERROR` (only with an explicit HTTP status from the source), `TOOL_ERROR` (for opaque Internal Error/connector failures), `NO_RETRIEVAL_CAPABILITY`, or `NOT_ATTEMPTED`. If the available tool does not reveal which layer failed, use `TOOL_ERROR` and state that the source-side cause is unknown.
+8. **Conflict handling.** If two attempts for the same URL expose different bodies, quote the conflicting values and preserve both observations. Cache, propagation delay, branch drift, or model misreading are hypotheses only unless independently evidenced. Do not choose one explanation by plausibility.
+9. **Honest user-facing claims.** Never say “I read all documents,” “retrieval succeeded,” or “the manifest says X” unless the corresponding body and evidence are available. If only the manifest was retrieved, say only that. If the body is absent, explicitly say the content was not verified.
+10. **Capability limit.** This is a model-facing discipline, not an enforceable audit log. Without host middleware or independently inspectable tool logs, a model can still misreport its own evidence; do not describe this contract as a technical guarantee.
+
