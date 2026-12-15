@@ -167,6 +167,8 @@ def check_repository() -> list[dict]:
         "CANONICAL_MANIFEST.json" in reconstruction,
         "STARTUP_PROTOCOL.md" in readme and "CANONICAL_MANIFEST.json" in readme,
         "STARTUP_PROTOCOL.md" in html and "CANONICAL_MANIFEST.json" in html,
+        "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
+        "Do not ask for the compact file merely because the Pages route failed" in startup,
         "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction,
         "tetap balas dengan kalimat pembuka eksak" not in reconstruction,
     ))
@@ -183,6 +185,8 @@ def check_repository() -> list[dict]:
         "detail": {"manifest_opening_matches": manifest.get("opening_response") == OPENING,
                    "ready_and_blocked_states": "READY" in startup and "BLOCKED" in startup,
                    "activation_instructions_synced": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
+                   "raw_github_fallback_defined": "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
+                   "compact_fallback_after_both_routes": "Do not ask for the compact file merely because the Pages route failed" in startup,
                    "legacy_skip_reading_rule_removed": "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction},
     })
 
