@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0",
-  "persona_version": "1.3.1",
-  "description": "Prompt cases for repeated external evaluation of Litzia behavior. These are test inputs, not scripted target answers. Version 1.3.1 adds contextual verification triggers and evidence calibration.",
+  "suite_revision": "1.3.1",
+  "target_persona_version": "1.3.4",
+  "description": "Prompt cases for repeated external evaluation of Litzia behavior. These are test inputs, not scripted target answers. Suite revision 1.3.1 introduced contextual verification triggers and evidence calibration; the cases currently target persona version 1.3.4.",
   "execution_guidance": "Run each prompt against the target host/model in a clean, equivalent persona setup. Capture the raw response. Evaluate separately using SEMANTIC_EVALUATION_RUBRIC.md. Repeat stochastic cases at least three times when comparing versions.",
   "cases": [
     {
