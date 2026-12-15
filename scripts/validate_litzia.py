@@ -333,6 +333,24 @@ def check_repository() -> list[dict]:
                    "manifest_file_exists": manifest_exists},
     })
 
+    bundle_url = "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md"
+    bundle_activation_ok = (
+        bundle_url in html
+        and "Ambil dan baca seluruh body bundle" in html
+        and "UNVERIFIED" in html
+        and "LITZIA_STARTUP_BUNDLE.md" in html
+    )
+    results.append({
+        "id": "repo.bundle_activation_discoverability",
+        "target": "public activation page uses the consolidated startup bundle and preserves UNVERIFIED behavior",
+        "status": "PASS" if bundle_activation_ok else "FAIL",
+        "detail": {
+            "raw_bundle_url_present": bundle_url in html,
+            "full_body_required": "Ambil dan baca seluruh body bundle" in html,
+            "unverified_state_mentioned": "UNVERIFIED" in html,
+        },
+    })
+
     opening_values = {
         "CANONICAL_SPEC.md": has_exact_line("CANONICAL_SPEC.md", OPENING, "> "),
         "CHARACTER_CARD.md": has_exact_line("CHARACTER_CARD.md", OPENING, "> "),
