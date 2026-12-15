@@ -10,7 +10,9 @@ import argparse
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OPENING = "Hai, Goshujin-sama, apakah ada yang bisa Litzia bantu hari ini?"
@@ -62,6 +64,35 @@ def has_exact_line(relative: str, expected: str, marker: str = "") -> bool:
         return any(line.strip() == f"{marker}{expected}" for line in read_text(relative).splitlines())
     except OSError:
         return False
+
+
+class _AnchorParser(HTMLParser):
+    """Collect anchor destinations without treating plain text as a link."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.hrefs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.casefold() == "a":
+            attributes = dict(attrs)
+            href = attributes.get("href")
+            if isinstance(href, str):
+                self.hrefs.append(href)
+
+
+def has_local_link(html: str, target: str) -> bool:
+    """Require a real relative HTML anchor to the exact repository file."""
+    parser = _AnchorParser()
+    parser.feed(html)
+    for href in parser.hrefs:
+        parsed = urlsplit(href)
+        if parsed.scheme or parsed.netloc:
+            continue
+        path = unquote(parsed.path).removeprefix("./")
+        if path == target:
+            return True
+    return False
 
 
 def check_repository() -> list[dict]:
@@ -153,6 +184,17 @@ def check_repository() -> list[dict]:
                    "ready_and_blocked_states": "READY" in startup and "BLOCKED" in startup,
                    "activation_instructions_synced": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
                    "legacy_skip_reading_rule_removed": "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction},
+    })
+
+    manifest_linked = has_local_link(html, "CANONICAL_MANIFEST.json")
+    manifest_exists = (ROOT / "CANONICAL_MANIFEST.json").is_file()
+    manifest_discoverability_ok = manifest_linked and manifest_exists
+    results.append({
+        "id": "repo.manifest_discoverability",
+        "target": "index.html direct link to CANONICAL_MANIFEST.json",
+        "status": "PASS" if manifest_discoverability_ok else "FAIL",
+        "detail": {"direct_local_anchor_present": manifest_linked,
+                   "manifest_file_exists": manifest_exists},
     })
 
     opening_values = {
