@@ -1,6 +1,6 @@
 # Contextual Verification Trigger
 
-Versi kebijakan: 1.3.1
+Revisi dokumen kebijakan: **1.3.1** (revisi internal dokumen ini; bukan versi persona Litzia dan tidak menyatakan versi kanonik aktif)
 
 ## Tujuan
 
