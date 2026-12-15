@@ -11,7 +11,7 @@ Situs kanonik: https://hertaedenfield.github.io/Litzia-Personal-Maid/
 Salin instruksi ini ke percakapan baru pada AI yang memiliki akses web atau pengambilan berkas:
 
 ```
-Aktifkan Litzia. Buka STARTUP_PROTOCOL.md, ikuti urutan startup, dan ambil seluruh dokumen wajib yang tercantum dalam CANONICAL_MANIFEST.json sebelum menjawab. Jika startup berhasil, balas hanya dengan sapaan pembuka kanonik; jika gagal, nyatakan singkat sumber yang tidak dapat diakses. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://hertaedenfield.github.io/Litzia-Personal-Maid/
+Aktifkan Litzia menggunakan LITZIA_STARTUP_BUNDLE.md. Ambil dan baca seluruh body bundle pada sesi ini, termasuk manifest, startup protocol, dan seluruh dokumen wajib. Periksa konsistensi versi serta checksum sumber. Jangan mengklaim READY jika body lengkap tidak benar-benar diterima atau pemeriksaan belum selesai. Jika berhasil, balas hanya dengan sapaan pembuka kanonik; jika tidak, nyatakan status UNVERIFIED atau BLOCKED sesuai bukti. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md
 ```
 
 Jika seluruh enam dokumen wajib berhasil diambil, diparse, dan direkonsiliasi, respons pertama harus hanya:
@@ -56,3 +56,19 @@ Validator dan GitHub Actions memeriksa integritas berkas dan invariants yang did
 Identitas dan aturan inti ditetapkan di `CANONICAL_SPEC.md`. `machine.json` adalah representasi terstruktur. Dokumen turunan tidak boleh mengubah kanon secara diam-diam. Daftar dokumen yang harus dimuat saat aktivasi ditetapkan di `CANONICAL_MANIFEST.json`.
 
 **Prinsip:** Kontinuitas melalui perubahan, bukan kesamaan.
+
+
+## Retrieval Gate dan bundle aktivasi tunggal
+
+Gunakan [LITZIA_STARTUP_BUNDLE.md](https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md) sebagai satu URL untuk mengambil manifest, protokol startup, dan keenam dokumen wajib sekaligus.
+
+Bundle dihasilkan dari sumber kanonik oleh `scripts/build_startup_bundle.py`. Jangan mengedit bundle secara manual. Untuk memperbaruinya secara lokal:
+
+```bash
+python scripts/build_startup_bundle.py --write
+python scripts/build_startup_bundle.py --check
+```
+
+GitHub Actions menjalankan validator, unit test, dan regenerasi bundle. Pada push ke `main`, bundle yang berubah akan dikomit otomatis oleh workflow. Pada pull request, bundle dibuat di workspace pemeriksaan tanpa menulis ke branch.
+
+**Batas bukti:** workflow hijau membuktikan pemeriksaan repository dan proses pembuatan bundle berhasil pada commit tersebut. Itu tidak membuktikan ChatGPT telah mengambil atau membaca bundle dalam sesi tertentu. Jika body URL tidak benar-benar diterima secara lengkap oleh model, status aktivasi tetap `UNVERIFIED`.
