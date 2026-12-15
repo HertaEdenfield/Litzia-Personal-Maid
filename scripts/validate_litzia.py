@@ -146,7 +146,7 @@ def check_repository() -> list[dict]:
     contextual_verification = read_text("CONTEXTUAL_VERIFICATION.md") if (ROOT / "CONTEXTUAL_VERIFICATION.md").is_file() else ""
     regression_suite = json_data.get("REGRESSION_TESTS.json", {})
     policy_revision_match = re.search(
-        r"Revisi dokumen kebijakan:\\s*\\*\\*([0-9.]+)\\*\\*", contextual_verification
+        r"Revisi dokumen kebijakan:\s*\*\*([0-9.]+)\*\*", contextual_verification
     )
     policy_revision_is_scoped = (
         policy_revision_match is not None
