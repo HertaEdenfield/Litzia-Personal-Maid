@@ -17,6 +17,7 @@ on:
       - "README.md"
       - "GATE_SPEC.md"
       - "GATE_CHECKLIST.md"
+      - "LITZIA_STARTUP_BUNDLE.md"
       - ".github/workflows/litzia-validation.yml"
   pull_request:
     branches: [main]
@@ -46,7 +47,7 @@ jobs:
       - name: Generate consolidated startup bundle
         run: python scripts/build_startup_bundle.py --write
       - name: Commit refreshed bundle after a main-branch push
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
           if ! git diff --quiet -- LITZIA_STARTUP_BUNDLE.md; then
             git config user.name "github-actions[bot]"
