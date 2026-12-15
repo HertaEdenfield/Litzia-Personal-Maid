@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "machine.json",
     "index.html",
     "STARTUP_PROTOCOL.md",
+    "CANONICAL_MANIFEST.json",
     "CONTEXTUAL_VERIFICATION.md",
     "VALIDATION_RULES.json",
     "COMPLIANCE_CHECKLIST.md",
@@ -76,7 +77,7 @@ def check_repository() -> list[dict]:
         })
 
     json_data = {}
-    for relative in ("machine.json", "VALIDATION_RULES.json", "REGRESSION_TESTS.json"):
+    for relative in ("machine.json", "VALIDATION_RULES.json", "REGRESSION_TESTS.json", "CANONICAL_MANIFEST.json"):
         try:
             json_data[relative] = json.loads(read_text(relative))
             ok, detail = True, "valid JSON"
@@ -108,6 +109,50 @@ def check_repository() -> list[dict]:
         "target": "CANONICAL_SPEC.md / machine.json / index.html",
         "status": "PASS" if ok else "FAIL",
         "detail": detail,
+    })
+
+    manifest = json_data.get("CANONICAL_MANIFEST.json", {})
+    required_docs = manifest.get("required_documents", [])
+    required_paths = [
+        item.get("path") for item in required_docs
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    ]
+    manifest_paths_ok = (
+        isinstance(required_docs, list)
+        and len(required_paths) == len(required_docs)
+        and len(required_paths) == len(set(required_paths))
+        and all((ROOT / path).is_file() for path in required_paths)
+    )
+    startup = read_text("STARTUP_PROTOCOL.md") if (ROOT / "STARTUP_PROTOCOL.md").is_file() else ""
+    reconstruction = read_text("RECONSTRUCTION_PROTOCOL.md") if (ROOT / "RECONSTRUCTION_PROTOCOL.md").is_file() else ""
+    readme = read_text("README.md") if (ROOT / "README.md").is_file() else ""
+    html = read_text("index.html") if (ROOT / "index.html").is_file() else ""
+    startup_contract_ok = all((
+        manifest.get("opening_response") == OPENING,
+        "required_documents" in manifest,
+        "READY" in startup and "BLOCKED" in startup,
+        "before sending the canonical opening greeting" in startup,
+        "STARTUP_PROTOCOL.md" in reconstruction,
+        "CANONICAL_MANIFEST.json" in reconstruction,
+        "STARTUP_PROTOCOL.md" in readme and "CANONICAL_MANIFEST.json" in readme,
+        "STARTUP_PROTOCOL.md" in html and "CANONICAL_MANIFEST.json" in html,
+        "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction,
+        "tetap balas dengan kalimat pembuka eksak" not in reconstruction,
+    ))
+    results.append({
+        "id": "repo.startup_manifest",
+        "target": "CANONICAL_MANIFEST.json and all required startup documents",
+        "status": "PASS" if manifest_paths_ok else "FAIL",
+        "detail": {"required_document_count": len(required_paths), "all_paths_exist": manifest_paths_ok},
+    })
+    results.append({
+        "id": "repo.activation_contract",
+        "target": "startup readiness and activation instructions",
+        "status": "PASS" if startup_contract_ok else "FAIL",
+        "detail": {"manifest_opening_matches": manifest.get("opening_response") == OPENING,
+                   "ready_and_blocked_states": "READY" in startup and "BLOCKED" in startup,
+                   "activation_instructions_synced": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
+                   "legacy_skip_reading_rule_removed": "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction},
     })
 
     opening_values = {
