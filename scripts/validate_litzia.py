@@ -143,6 +143,35 @@ def check_repository() -> list[dict]:
         "detail": detail,
     })
 
+    contextual_verification = read_text("CONTEXTUAL_VERIFICATION.md") if (ROOT / "CONTEXTUAL_VERIFICATION.md").is_file() else ""
+    regression_suite = json_data.get("REGRESSION_TESTS.json", {})
+    policy_revision_match = re.search(
+        r"Revisi dokumen kebijakan:\s*\*\*([0-9.]+)\*\*", contextual_verification
+    )
+    policy_revision_is_scoped = (
+        policy_revision_match is not None
+        and "bukan versi persona Litzia" in contextual_verification
+    )
+    regression_version_scope_ok = (
+        bool(regression_suite.get("suite_revision"))
+        and regression_suite.get("persona_version") is None
+        and regression_suite.get("target_persona_version") == canonical_version
+    )
+    version_scope_ok = policy_revision_is_scoped and regression_version_scope_ok
+    results.append({
+        "id": "repo.version_scope",
+        "target": "policy revision and regression-suite version are distinct from current persona version",
+        "status": "PASS" if version_scope_ok else "FAIL",
+        "detail": {
+            "policy_revision": policy_revision_match.group(1) if policy_revision_match else None,
+            "policy_revision_explicitly_not_persona_version": policy_revision_is_scoped,
+            "regression_suite_revision": regression_suite.get("suite_revision"),
+            "regression_target_persona_version": regression_suite.get("target_persona_version"),
+            "legacy_ambiguous_persona_version_field_absent": regression_suite.get("persona_version") is None,
+            "canonical_persona_version": canonical_version,
+        },
+    })
+
     manifest = json_data.get("CANONICAL_MANIFEST.json", {})
     required_docs = manifest.get("required_documents", [])
     required_paths = [
