@@ -7,7 +7,12 @@
   "evidence_policy": {
     "model_claim_is_not_evidence": true,
     "validation_report_must_be_emitted_by": "scripts/validate_litzia.py or another identified non-LLM process",
-    "never_claim_runtime_output_gate_without_host_middleware": true
+    "never_claim_runtime_output_gate_without_host_middleware": true,
+    "retrieval_claim_requires_current_body": true,
+    "opaque_tool_error_classification": "TOOL_ERROR; source availability remains UNVERIFIED unless an explicit source HTTP response is exposed.",
+    "previous_session_claim_is_not_evidence": true,
+    "manifest_required_count_must_be_body_derived": true,
+    "material_source_conflict_requires_reconciliation": true
   },
   "repository_checks": [
     {
@@ -70,6 +75,16 @@
       "id": "repo.version_scope_evidence",
       "severity": "error",
       "description": "Startup protocol distinguishes active persona declarations from schema, policy, test, target, and historical metadata; conflict requires two retrieved differing current persona declarations."
+    },
+    {
+      "id": "repo.machine_manifest_sync",
+      "severity": "error",
+      "description": "The machine-readable startup file index matches the exact ordered required_documents paths in CANONICAL_MANIFEST.json."
+    },
+    {
+      "id": "repo.retrieval_evidence_contract",
+      "severity": "error",
+      "description": "Opaque tool failures remain UNVERIFIED; material Pages/raw body conflicts remain BLOCKED pending evidence-based reconciliation."
     }
   ],
   "response_checks": {
@@ -124,7 +139,9 @@
       "verification.latest-version",
       "verification.url-not-read",
       "verification.conflicting-sources",
-      "verification.stable-question"
+      "verification.stable-question",
+      "retrieval.body-evidence",
+      "retrieval.repeated-body-conflict"
     ],
     "limitation": "These are behavioral evaluation criteria. Repository CI does not execute live semantic tests or intercept model responses."
   }
