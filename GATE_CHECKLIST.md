@@ -9,6 +9,8 @@
 - [ ] Run `python -m unittest discover -s tests -v`.
 - [ ] Regenerate with `python scripts/build_startup_bundle.py --write`.
 - [ ] Confirm `python scripts/build_startup_bundle.py --check` passes.
+- [ ] Confirm `README.md` and `index.html` point to the raw single-bundle activation URL.
+- [ ] Confirm the public activation text requires complete current-session bundle retrieval and preserves `UNVERIFIED` when evidence is incomplete.
 
 ## User activation
 1. Use the raw bundle URL: `https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md`.
