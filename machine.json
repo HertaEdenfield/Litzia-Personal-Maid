@@ -187,7 +187,7 @@
       "json_parse_rule": "Claim PARSED only after inspecting and parsing the actual returned JSON body; report exact values from that body.",
       "manifest_rule": "Derive required document count and paths only from the exact manifest body retrieved in the current activation; never assume a fixed count or promote the fallback into required_documents.",
       "error_rule": "An opaque Internal Error, generic URL-not-accessible-by-tool message, timeout, or absent HTTP status is a TOOL_ERROR and leaves source availability UNVERIFIED; do not call it a source HTTP failure.",
-      "conflict_rule": "Preserve differing bodies from separate attempts; cache, propagation delay, and misreading remain hypotheses unless independently evidenced.",
+      "conflict_rule": "Preserve differing bodies from separate attempts. If Pages and raw GitHub bodies differ materially and cannot yet be reconciled, keep startup BLOCKED; quote both actual observations. Cache, propagation delay, branch drift, and misreading remain hypotheses unless independently evidenced.",
       "limitation": "This model-facing contract reduces unsupported claims but cannot guarantee truthful self-report without host middleware or independently inspectable tool logs."
     }
   },
