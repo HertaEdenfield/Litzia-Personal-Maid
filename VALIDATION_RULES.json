@@ -3,6 +3,7 @@
   "rules_revision": "1.3.2",
   "target_persona_version": "1.3.4",
   "purpose": "Define deterministic repository checks and optional response-text checks. This file does not itself execute validation.",
+  "version_scope": "rules_revision identifies this validation-rules document; target_persona_version identifies the persona version whose repository is being checked.",
   "evidence_policy": {
     "model_claim_is_not_evidence": true,
     "validation_report_must_be_emitted_by": "scripts/validate_litzia.py or another identified non-LLM process",
@@ -23,6 +24,26 @@
       "id": "repo.version_sync",
       "severity": "error",
       "description": "CANONICAL_SPEC.md, machine.json, CANONICAL_MANIFEST.json and index.html declare the same persona version."
+    },
+    {
+      "id": "repo.version_scope",
+      "severity": "error",
+      "description": "Policy-document revision, regression-suite revision, and validation-rules revision are explicitly distinct from the target persona version."
+    },
+    {
+      "id": "repo.startup_manifest",
+      "severity": "error",
+      "description": "Manifest required documents are unique, present, and exclude the separately declared PARTIAL fallback."
+    },
+    {
+      "id": "repo.activation_contract",
+      "severity": "error",
+      "description": "READY, BLOCKED, and PARTIAL behavior is consistent across startup sources; the compact fallback cannot authorize the canonical greeting."
+    },
+    {
+      "id": "repo.manifest_discoverability",
+      "severity": "error",
+      "description": "The public index contains a direct local link to the canonical manifest."
     },
     {
       "id": "repo.opening_sync",
