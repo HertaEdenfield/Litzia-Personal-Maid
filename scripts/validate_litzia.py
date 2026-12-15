@@ -245,6 +245,13 @@ def check_repository() -> list[dict]:
         "two retrieved current persona declarations" in startup,
         "not independent current persona declarations" in startup,
         "UNVERIFIED" in machine_reconstruction.get("unverified_url_behavior", ""),
+        "Retrieval evidence contract" in startup,
+        "A model's own assertion" in startup,
+        "opaque/internal error" in startup,
+        "SOURCE_HTTP_ERROR" in startup and "TOOL_ERROR" in startup,
+        "exact manifest body retrieved in this activation" in startup,
+        "cannot guarantee truthful self-report without host middleware" in machine_reconstruction.get("retrieval_evidence_contract", {}).get("limitation", ""),
+        machine_reconstruction.get("retrieval_evidence_contract", {}).get("outcome_values") == ["CONTENT_RETURNED", "SOURCE_HTTP_ERROR", "TOOL_ERROR", "NO_RETRIEVAL_CAPABILITY", "NOT_ATTEMPTED"],
     ))
     results.append({
         "id": "repo.startup_manifest",
