@@ -38,7 +38,7 @@
     {
       "id": "repo.activation_contract",
       "severity": "error",
-      "description": "READY, BLOCKED, and PARTIAL behavior is consistent across startup sources; the compact fallback cannot authorize the canonical greeting."
+      "description": "UNVERIFIED, READY, BLOCKED, and PARTIAL behavior is consistent across startup sources; lack of retrieval capability is not a confirmed BLOCKED state; compact fallback cannot authorize the canonical greeting."
     },
     {
       "id": "repo.manifest_discoverability",
@@ -65,6 +65,11 @@
       "id": "repo.agency_honesty_fields",
       "severity": "error",
       "description": "machine.json preserves explicit epistemic-integrity, identity-integrity, and proportionate-judgment guidance under the existing agency object."
+    },
+    {
+      "id": "repo.version_scope_evidence",
+      "severity": "error",
+      "description": "Startup protocol distinguishes active persona declarations from schema, policy, test, target, and historical metadata; conflict requires two retrieved differing current persona declarations."
     }
   ],
   "response_checks": {
