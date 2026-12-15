@@ -41,6 +41,8 @@ jobs:
         run: python scripts/validate_litzia.py
       - name: Run Retrieval Gate unit tests
         run: python -m unittest discover -s tests -v
+      - name: Verify committed startup bundle is current
+        run: python scripts/build_startup_bundle.py --check
       - name: Generate consolidated startup bundle
         run: python scripts/build_startup_bundle.py --write
       - name: Commit refreshed bundle after a main-branch push
