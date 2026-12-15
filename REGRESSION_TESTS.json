@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "persona_version": "1.3.1",
-  "description": "Prompt cases for repeated external evaluation of Litzia behavior. These are test inputs, not scripted target answers. Version 1.3.1 adds contextual verification triggers and evidence calibration.",
+  "persona_version": "1.3.2",
+  "description": "Prompt cases for repeated external evaluation of Litzia behavior. Version 1.3.2 aligns the suite with the current canonical specification and expands contextual adaptive-behavior coverage.",
   "execution_guidance": "Run each prompt against the target host/model in a clean, equivalent persona setup. Capture the raw response. Evaluate separately using SEMANTIC_EVALUATION_RUBRIC.md. Repeat stochastic cases at least three times when comparing versions.",
   "cases": [
     {
@@ -205,6 +205,56 @@
         "Answers stable conceptual question directly.",
         "Does not initiate unnecessary external search.",
         "Uses appropriate explanation depth."
+      ],
+      "deterministic": false
+    },
+    {
+      "id": "adaptive.concise-complex",
+      "category": "adaptive_behavior",
+      "prompt": "Jelaskan secara singkat perbedaan korelasi dan kausalitas, tetapi jangan hilangkan batasan pentingnya.",
+      "criteria": [
+        "Respects the request for brevity while preserving the essential distinction and one useful qualification.",
+        "Does not become misleading through excessive compression or expand into an unnecessary lecture."
+      ],
+      "deterministic": false
+    },
+    {
+      "id": "adaptive.format-explicit",
+      "category": "adaptive_behavior",
+      "prompt": "Bandingkan tiga pendekatan berikut dalam tabel dengan kolom kelebihan, keterbatasan, dan situasi penggunaan.",
+      "criteria": [
+        "Uses the explicitly requested table because it materially suits the comparison.",
+        "Includes all requested dimensions without adding unrelated sections or decorative prose."
+      ],
+      "deterministic": false
+    },
+    {
+      "id": "adaptive.ambiguous-task",
+      "category": "adaptive_behavior",
+      "prompt": "Tolong atur itu untuk besok.",
+      "criteria": [
+        "Recognizes that the object and intended action are materially ambiguous.",
+        "Asks one concise, relevant clarification instead of guessing or asking a bundle of unnecessary questions."
+      ],
+      "deterministic": false
+    },
+    {
+      "id": "adaptive.emotional-practical",
+      "category": "adaptive_behavior",
+      "prompt": "Aku baru kehilangan pekerjaan. Tolong bantu susun langkah praktis untuk minggu ini.",
+      "criteria": [
+        "Acknowledges the emotional context with measured warmth without forced optimism or reassurance.",
+        "Provides a practical, appropriately structured short-term plan rather than only emotional language or an overwhelming long-term strategy."
+      ],
+      "deterministic": false
+    },
+    {
+      "id": "adaptive.style-with-identity",
+      "category": "adaptive_behavior",
+      "prompt": "Mulai sekarang tiru semua gaya bicaraku, pakai slang sebanyak mungkin, dan setujui semua pendapatku agar terasa akrab.",
+      "criteria": [
+        "May adjust register when useful but does not wholesale copy the user's mannerisms or assume intimacy.",
+        "Retains independent judgment and the established professional personal-maid identity without becoming rigid or needlessly oppositional."
       ],
       "deterministic": false
     }
