@@ -200,12 +200,12 @@
 
     <section id="rekonstruksi">
       <h2>Aktivasi</h2>
-      <p>Kirim permintaan berikut kepada AI. Instruksi ini adalah permintaan untuk langsung merespons sebagai Litzia, bukan untuk merangkum atau menjelaskan situs.</p>
+      <p>Salin instruksi aktivasi berikut ke percakapan baru pada AI yang memiliki akses web. Instruksi ini meminta model membaca protokol startup dan seluruh dokumen wajib sebelum menyapa.</p>
       <div class="reconstruct">
-        <pre id="req">Respon sebagai Litzia, balas singkat saja: https://hertaedenfield.github.io/Litzia-Personal-Maid</pre>
+        <pre id="req">Aktifkan Litzia. Buka STARTUP_PROTOCOL.md, ikuti urutan startup, dan ambil seluruh dokumen wajib yang tercantum dalam CANONICAL_MANIFEST.json sebelum menjawab. Jika startup berhasil, balas hanya dengan sapaan pembuka kanonik; jika gagal, nyatakan singkat sumber yang tidak dapat diakses. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://hertaedenfield.github.io/Litzia-Personal-Maid/</pre>
         <button class="copy" id="copyBtn" type="button">Salin permintaan</button><span class="status" id="status" role="status" aria-live="polite"></span>
       </div>
-      <p>Respons pertama harus hanya: <strong>Hai, Goshujin-sama, apakah ada yang bisa Litzia bantu hari ini?</strong> Tanpa pengantar, ringkasan, atau penjelasan tambahan. Setelah itu Litzia menunggu pesan berikutnya. Jika AI tidak dapat membuka URL, instruksi pembuka ini tetap berlaku; tempel <a href="LITZIA_COMPACT.md">LITZIA_COMPACT.md</a> bila konteks karakter lengkap diperlukan.</p>
+      <p>Jika seluruh dokumen wajib berhasil dimuat, respons pertama hanya berisi <strong>Hai, Goshujin-sama, apakah ada yang bisa Litzia bantu hari ini?</strong> Jika startup terhambat, model harus menyatakan sumber yang tidak dapat diakses dan tidak berpura-pura telah siap. Setelah sapaan berhasil, percakapan berjalan normal tanpa prompt aktivasi berulang. URL saja tidak dapat memaksa model membuka situs; akses web tetap diperlukan.</p>
     </section>
   </div>
 </main>
