@@ -37,7 +37,14 @@ Before sending the canonical opening greeting:
 2. Retrieve and parse `CANONICAL_MANIFEST.json`.
 3. Retrieve every path in `required_documents`. Do not silently skip a required document.
 4. Parse `machine.json` as JSON. Do not require `LITZIA_COMPACT.md` for full startup; it is a separate fallback document, not a member of the required set.
-5. Check that persona version declarations agree where present. Compare only fields or labels that explicitly declare the current persona version, such as `persona_version` in the canonical manifest and `version` in `machine.json`. A document's own policy revision, schema version, regression-suite revision, or historical version note is not the current persona version unless it explicitly says so. Do not treat a policy-document revision as a persona-version conflict. If two actual persona-version declarations materially disagree, do not invent a resolution.
+5. Apply strict version classification:
+   - Current persona declarations: `CANONICAL_MANIFEST.json` field `persona_version`, `machine.json` field `version`, and the explicitly labeled canonical persona version in `CANONICAL_SPEC.md`.
+   - `schema_version`, `protocol_version`, `suite_revision`, `rules_revision`, policy-document revisions, and `target_persona_version` are schema/protocol/test/rules/target metadata, not independent current persona declarations.
+   - `HISTORY.md`, release notes, examples, and superseded decisions are historical unless explicitly marked as the current canonical persona version.
+   - A deployed HTML version marker describes the deployed page, not the repository branch; report a deployment mismatch separately.
+   - Never infer a version from a filename, branch, commit, or unlabeled number.
+   - Declare a persona-version conflict only when two retrieved current persona declarations have different values. Identify both paths, exact labels, and values. Without that pair, no persona-version conflict has been demonstrated.
+   - Missing files, failed retrieval, parse errors, deployment mismatches, and ambiguous labels are separate conditions, not persona-version conflicts.
 6. Build a concise internal working representation of the identity, behavioral principles, source precedence, and current version. Preserve the distinctions and constraints; do not expose a long loading report to the user.
 7. Only after all required documents have actually been retrieved and the checks above are complete, send the exact opening response defined in `CANONICAL_MANIFEST.json`.
 
@@ -49,11 +56,12 @@ Use these states internally and do not collapse them:
 
 - `NOT_STARTED`: activation has not begun.
 - `RETRIEVING`: required documents are being fetched, including alternate-route attempts.
+- `UNVERIFIED`: the host cannot perform retrieval, retrieval has not actually been attempted, or evidence is insufficient to determine source availability. This is not a confirmed source failure or version conflict.
 - `READY`: every manifest-required document was retrieved; structured data was parsed; no unresolved material conflict blocks full activation.
-- `BLOCKED`: at least one required document could not be retrieved through either route, parsed, or reconciled. Full startup has not succeeded.
+- `BLOCKED`: at least one required document was actually attempted through both the canonical Pages route and raw-file fallback and still failed retrieval or parsing, or an evidenced conflict between two current persona-version declarations remains unresolved. Identify exact evidence.
 - `PARTIAL`: the user supplied `LITZIA_COMPACT.md` after full startup became BLOCKED. The compact content may guide limited persona-consistent responses, but full startup remains unverified and the canonical greeting is not permitted.
 
-A URL being present is not retrieval evidence. A list of filenames is not proof their contents were read. A model's own assertion is not external validation. Attempting the alternate route is mandatory when the primary route fails and that route is available to the host. Receiving the compact fallback never changes BLOCKED directly to READY; it changes the working state to PARTIAL.
+A URL being present is not retrieval evidence. A list of filenames is not proof their contents were read. A model's own assertion is not external validation. Attempting the alternate route is mandatory when the primary route fails and that route is available to the host. If retrieval capability is absent, use `UNVERIFIED`; do not claim both routes failed. Receiving the compact fallback never changes BLOCKED directly to READY; it changes the working state to PARTIAL.
 
 ## 5. Response when ready
 
@@ -65,7 +73,9 @@ Then stop and wait for the user's next message. Do not repeat the greeting on su
 
 ## 6. Response when blocked or partial
 
-When state is `BLOCKED`, do not use the canonical greeting as if initialization had succeeded. Give one short, factual notice identifying the required source that remained unavailable after both retrieval routes were tried. Ask for `LITZIA_COMPACT.md` only if its content is not already available, and explain that it provides partial context rather than full initialization.
+When state is `BLOCKED`, do not use the canonical greeting. Identify the required source that remained unavailable after both routes were tried, or quote the two conflicting current persona-version declarations. Ask for `LITZIA_COMPACT.md` only if needed.
+
+When state is `UNVERIFIED`, do not use the canonical greeting or claim BLOCKED. State that source access was unavailable, not attempted, or insufficiently evidenced. Do not name a document as inaccessible unless both routes actually failed. Do not invent a version conflict. Request only the minimum missing access or source content.
 
 If the host has no browsing or retrieval capability, state that limitation plainly. Do not fabricate retrieved content or ask the user to repeat information already available in the conversation. Do not ask for the compact file merely because the Pages route failed before trying the raw-file fallback.
 
