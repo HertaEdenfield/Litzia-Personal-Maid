@@ -129,15 +129,16 @@ def check_repository() -> list[dict]:
         html_match = re.search(r'<meta name="litzia-canonical-version" content="([^"]+)"', html)
         canonical_version = version_match.group(1) if version_match else None
         machine_version = machine.get("version")
+        manifest_version = json_data.get("CANONICAL_MANIFEST.json", {}).get("persona_version")
         html_version = html_match.group(1) if html_match else None
-        versions = [canonical_version, machine_version, html_version]
+        versions = [canonical_version, machine_version, manifest_version, html_version]
         ok = all(versions) and len(set(versions)) == 1
-        detail = {"canonical": canonical_version, "machine": machine_version, "html": html_version}
+        detail = {"canonical": canonical_version, "machine": machine_version, "manifest": manifest_version, "html": html_version}
     except OSError as exc:
         ok, detail = False, str(exc)
     results.append({
         "id": "repo.version_sync",
-        "target": "CANONICAL_SPEC.md / machine.json / index.html",
+        "target": "CANONICAL_SPEC.md / machine.json / CANONICAL_MANIFEST.json / index.html",
         "status": "PASS" if ok else "FAIL",
         "detail": detail,
     })
@@ -158,8 +159,14 @@ def check_repository() -> list[dict]:
     reconstruction = read_text("RECONSTRUCTION_PROTOCOL.md") if (ROOT / "RECONSTRUCTION_PROTOCOL.md").is_file() else ""
     readme = read_text("README.md") if (ROOT / "README.md").is_file() else ""
     html = read_text("index.html") if (ROOT / "index.html").is_file() else ""
+    canonical_spec = read_text("CANONICAL_SPEC.md") if (ROOT / "CANONICAL_SPEC.md").is_file() else ""
+    machine_reconstruction = json_data.get("machine.json", {}).get("reconstruction", {})
+    opening_rules = json_data.get("machine.json", {}).get("opening_response", {}).get("rules", [])
     startup_contract_ok = all((
         manifest.get("opening_response") == OPENING,
+        "seluruh dokumen" in canonical_spec.casefold() and "status" in canonical_spec.casefold() and "ready" in canonical_spec.casefold(),
+        not any("Do not wait to read every repository file" in rule for rule in opening_rules),
+        "do not output the canonical greeting" in machine_reconstruction.get("unavailable_url_behavior", "").casefold(),
         "required_documents" in manifest,
         "READY" in startup and "BLOCKED" in startup,
         "before sending the canonical opening greeting" in startup.casefold(),
@@ -187,6 +194,9 @@ def check_repository() -> list[dict]:
                    "activation_instructions_synced": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
                    "raw_github_fallback_defined": "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
                    "compact_fallback_after_both_routes": "Do not ask for the compact file merely because the Pages route failed" in startup,
+                   "canonical_spec_requires_manifest_documents": "seluruh dokumen" in canonical_spec.casefold() and "ready" in canonical_spec.casefold(),
+                   "machine_blocks_greeting_when_startup_blocked": "do not output the canonical greeting" in machine_reconstruction.get("unavailable_url_behavior", "").casefold(),
+                   "machine_does_not_skip_required_documents": not any("Do not wait to read every repository file" in rule for rule in opening_rules),
                    "legacy_skip_reading_rule_removed": "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction},
     })
 
