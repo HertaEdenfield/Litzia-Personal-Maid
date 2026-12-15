@@ -1,24 +1,57 @@
-name: Litzia repository validation
+name: Litzia repository validation and startup bundle
 
 on:
   push:
     branches: [main, "upgrade/**"]
+    paths:
+      - "CANONICAL_MANIFEST.json"
+      - "STARTUP_PROTOCOL.md"
+      - "CANONICAL_SPEC.md"
+      - "machine.json"
+      - "CHARACTER_CARD.md"
+      - "HISTORY.md"
+      - "RECONSTRUCTION_PROTOCOL.md"
+      - "CONTEXTUAL_VERIFICATION.md"
+      - "scripts/**"
+      - "tests/**"
+      - "README.md"
+      - "GATE_SPEC.md"
+      - "GATE_CHECKLIST.md"
+      - ".github/workflows/litzia-validation.yml"
   pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  validate:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - name: Validate repository invariants
         run: python scripts/validate_litzia.py
+      - name: Run Retrieval Gate unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate consolidated startup bundle
+        run: python scripts/build_startup_bundle.py --write
+      - name: Commit refreshed bundle after a main-branch push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if ! git diff --quiet -- LITZIA_STARTUP_BUNDLE.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add LITZIA_STARTUP_BUNDLE.md
+            git commit -m "chore: refresh Litzia startup bundle"
+            git push
+          else
+            echo "Startup bundle is already current."
+          fi
