@@ -170,7 +170,7 @@ def check_repository() -> list[dict]:
     )
     results.append({
         "id": "repo.version_scope",
-        "target": "policy revision and regression-suite version are distinct from current persona version",
+        "target": "policy, regression-suite, and validation-rules revisions are distinct from current persona version",
         "status": "PASS" if version_scope_ok else "FAIL",
         "detail": {
             "policy_revision": policy_revision_match.group(1) if policy_revision_match else None,
