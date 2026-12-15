@@ -57,6 +57,11 @@
       "description": "Regression cases have unique IDs, prompts and evaluation criteria."
     },
     {
+      "id": "repo.opening_ready_gate",
+      "severity": "error",
+      "description": "The canonical greeting is permitted only after all required documents are retrieved, parsed, and reconciled and startup reaches READY; BLOCKED and PARTIAL prohibit it."
+    },
+    {
       "id": "repo.agency_honesty_fields",
       "severity": "error",
       "description": "machine.json preserves explicit epistemic-integrity, identity-integrity, and proportionate-judgment guidance under the existing agency object."
