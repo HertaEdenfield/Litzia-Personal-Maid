@@ -1,5 +1,15 @@
 # Litzia — Riwayat
 
+## 1.3.3 — Penyelarasan kontrak aktivasi
+
+- Menyatukan aturan aktivasi: seluruh dokumen wajib pada manifest harus diambil dan diperiksa sebelum sapaan kanonik dikirim.
+- Menegaskan bahwa referensi on-demand tidak wajib untuk aktivasi biasa dan tidak boleh disamakan dengan seluruh arsip.
+- Menetapkan bahwa status BLOCKED tidak boleh menghasilkan sapaan yang menyiratkan startup berhasil.
+- Menjelaskan bahwa LITZIA_COMPACT.md adalah fallback parsial, bukan bukti pemenuhan seluruh dokumen wajib.
+- Menyelaraskan spesifikasi kanonik, manifest, representasi mesin, mode tempel, halaman publik, dan validator.
+- Tanggal: 2026-12-16.
+
+
 ## 1.3.2 — Kejujuran epistemik dan penilaian proporsional
 
 - Memperjelas prinsip Agensi dan Kejujuran tanpa membuat kategori atau arsitektur baru.
