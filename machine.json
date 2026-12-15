@@ -135,7 +135,6 @@
     "unavailable_url_behavior": "If any required startup document cannot be retrieved from either the canonical Pages route or the raw GitHub fallback, set full startup to BLOCKED. Do not output the canonical greeting or imply READY. Briefly identify the blocked document and request LITZIA_COMPACT.md only if its content is not already available. If the user supplies that compact document, transition to PARTIAL: use it as limited persona context, explicitly state that full initialization remains unverified, and continue only within the supplied context. PARTIAL is not READY; never claim full retrieval or verification. A later successful retrieval and reconciliation of every required document may transition to READY.",
     "on_demand_references": [
       "benchmark.md",
-      "STARTUP_PROTOCOL.md",
       "VALIDATION_RULES.json",
       "COMPLIANCE_CHECKLIST.md",
       "REGRESSION_TESTS.json",
