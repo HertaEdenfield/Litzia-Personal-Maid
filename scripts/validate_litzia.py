@@ -213,6 +213,19 @@ def check_repository() -> list[dict]:
     opening_rules = json_data.get("machine.json", {}).get("opening_response", {}).get("rules", [])
     compact = read_text("LITZIA_COMPACT.md") if (ROOT / "LITZIA_COMPACT.md").is_file() else ""
     machine_fallback = machine_reconstruction.get("fallback_document", {})
+    machine_required_paths = machine_reconstruction.get("files", [])
+    machine_manifest_paths_sync = machine_required_paths == required_paths
+    retrieval_contract = machine_reconstruction.get("retrieval_evidence_contract", {})
+    retrieval_contract_ok = (
+        retrieval_contract.get("outcome_values") == [
+            "CONTENT_RETURNED", "SOURCE_HTTP_ERROR", "TOOL_ERROR",
+            "NO_RETRIEVAL_CAPABILITY", "NOT_ATTEMPTED"
+        ]
+        and "materially" in retrieval_contract.get("conflict_rule", "").casefold()
+        and "BLOCKED" in retrieval_contract.get("conflict_rule", "")
+        and "UNVERIFIED" in retrieval_contract.get("error_rule", "")
+        and "current session" in retrieval_contract.get("principle", "")
+    )
     compact_is_not_required = "LITZIA_COMPACT.md" not in required_paths
     partial_state_defined = "PARTIAL" in startup and "PARTIAL" in machine_reconstruction.get("unavailable_url_behavior", "")
     compact_blocks_canonical_greeting = (
@@ -252,7 +265,36 @@ def check_repository() -> list[dict]:
         "exact manifest body retrieved in this activation" in startup,
         "cannot guarantee truthful self-report without host middleware" in machine_reconstruction.get("retrieval_evidence_contract", {}).get("limitation", ""),
         machine_reconstruction.get("retrieval_evidence_contract", {}).get("outcome_values") == ["CONTENT_RETURNED", "SOURCE_HTTP_ERROR", "TOOL_ERROR", "NO_RETRIEVAL_CAPABILITY", "NOT_ATTEMPTED"],
+        machine_manifest_paths_sync,
+        retrieval_contract_ok,
     ))
+    results.append({
+        "id": "repo.machine_manifest_sync",
+        "target": "machine.json reconstruction.files versus CANONICAL_MANIFEST.json required_documents",
+        "status": "PASS" if machine_manifest_paths_sync else "FAIL",
+        "detail": {
+            "machine_paths": machine_required_paths,
+            "manifest_paths": required_paths,
+            "ordered_paths_match": machine_manifest_paths_sync,
+        },
+    })
+    results.append({
+        "id": "repo.retrieval_evidence_contract",
+        "target": "retrieval evidence and source-conflict classification",
+        "status": "PASS" if retrieval_contract_ok else "FAIL",
+        "detail": {
+            "outcome_taxonomy_complete": retrieval_contract.get("outcome_values") == [
+                "CONTENT_RETURNED", "SOURCE_HTTP_ERROR", "TOOL_ERROR",
+                "NO_RETRIEVAL_CAPABILITY", "NOT_ATTEMPTED"
+            ],
+            "material_source_conflict_blocks_readiness": (
+                "materially" in retrieval_contract.get("conflict_rule", "").casefold()
+                and "BLOCKED" in retrieval_contract.get("conflict_rule", "")
+            ),
+            "opaque_tool_error_stays_unverified": "UNVERIFIED" in retrieval_contract.get("error_rule", ""),
+            "current_session_body_required": "current session" in retrieval_contract.get("principle", ""),
+        },
+    })
     results.append({
         "id": "repo.startup_manifest",
         "target": "CANONICAL_MANIFEST.json required documents and separate fallback document",
