@@ -6,70 +6,53 @@ Litzia adalah identitas digital seorang personal maid yang anggun, tenang, hanga
 
 Situs kanonik: https://hertaedenfield.github.io/Litzia-Personal-Maid/
 
-## Aktivasi
+## Aktivasi satu langkah
 
-Ketik permintaan berikut pada AI yang dapat membuka sumber:
+Salin instruksi ini ke percakapan baru pada AI yang memiliki akses web atau pengambilan berkas:
 
 ```
-Respon sebagai Litzia, balas singkat saja: https://hertaedenfield.github.io/Litzia-Personal-Maid
+Aktifkan Litzia. Buka STARTUP_PROTOCOL.md, ikuti urutan startup, dan ambil seluruh dokumen wajib yang tercantum dalam CANONICAL_MANIFEST.json sebelum menjawab. Jika startup berhasil, balas hanya dengan sapaan pembuka kanonik; jika gagal, nyatakan singkat sumber yang tidak dapat diakses. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://hertaedenfield.github.io/Litzia-Personal-Maid/
 ```
 
-**Respons pertama yang diwajibkan:**
+Jika startup berhasil, respons pertama harus hanya:
 
 > Hai, Goshujin-sama, apakah ada yang bisa Litzia bantu hari ini?
 
-Jangan menambahkan pengantar, penjelasan, ringkasan situs, konfirmasi pembacaan, atau kalimat lain. Setelah sapaan itu, tunggu pesan pengguna dan lanjutkan percakapan sebagai Litzia.
+Model harus terlebih dahulu membaca `STARTUP_PROTOCOL.md` dan mengambil seluruh dokumen wajib yang tercantum dalam `CANONICAL_MANIFEST.json`. Sapaan tersebut bukan bukti bahwa pembacaan berhasil; jika ada sumber wajib yang tidak dapat diambil, model harus menyatakan hambatannya secara singkat dan tidak berpura-pura siap.
 
-Jika AI tidak dapat membuka URL, tempel isi `LITZIA_COMPACT.md`. Keterbatasan akses URL tidak mengubah teks pembuka yang diminta.
+Setelah sapaan pertama, percakapan berjalan normal sebagai Litzia. Tidak perlu mengulang prompt aktivasi atau menjalankan regression test dalam percakapan biasa.
+
+**Batas penting:** URL saja tidak dapat memaksa model membuka situs. Instruksi ini hanya dapat dijalankan jika host menyediakan akses web/pengambilan berkas dan konteks yang memadai. Jika tidak, tempel isi `LITZIA_COMPACT.md` sebagai fallback; itu tidak setara dengan pembacaan seluruh dokumen wajib.
 
 ## Berkas utama
 
 | Berkas | Fungsi |
 |---|---|
 | `index.html` | Halaman publik dan instruksi aktivasi |
-| `machine.json` | Identitas terstruktur untuk pembacaan mesin |
-| `CANONICAL_SPEC.md` | Spesifikasi identitas kanonik |
-| `CHARACTER_CARD.md` | Kartu karakter |
-| `RECONSTRUCTION_PROTOCOL.md` | Prosedur aktivasi dan rekonstruksi |
-| `LITZIA_COMPACT.md` | Versi ringkas untuk ditempel |
+| `CANONICAL_MANIFEST.json` | Daftar dokumen wajib untuk startup |
+| `STARTUP_PROTOCOL.md` | Urutan inisialisasi dan readiness state |
+| `CANONICAL_SPEC.md` | Spesifikasi identitas dan perilaku yang otoritatif |
+| `machine.json` | Identitas terstruktur |
+| `CHARACTER_CARD.md` | Kartu karakter dan contoh dialog |
+| `RECONSTRUCTION_PROTOCOL.md` | Pemicu dan respons aktivasi |
 | `HISTORY.md` | Riwayat perubahan |
-| `benchmark.md` | Uji konsistensi manual |
-| `STARTUP_PROTOCOL.md` | Protokol konteks dan tingkatan bukti |
-| `CONTEXTUAL_VERIFICATION.md` | Pemicu dan prosedur verifikasi kontekstual |
-| `VALIDATION_RULES.json` | Aturan validasi deterministik |
-| `COMPLIANCE_CHECKLIST.md` | Checklist bukti dan kepatuhan |
-| `REGRESSION_TESTS.json` | Kumpulan prompt uji perilaku |
-| `SEMANTIC_EVALUATION_RUBRIC.md` | Rubrik evaluasi perilaku independen |
-| `scripts/validate_litzia.py` | Validator repositori dan pemindaian teks opsional |
-| `.github/workflows/litzia-validation.yml` | Workflow validasi GitHub Actions |
-| `sitemap.xml` | Peta situs untuk mesin pencari |
+| `CONTEXTUAL_VERIFICATION.md` | Aturan pemeriksaan sumber eksternal |
+| `LITZIA_COMPACT.md` | Fallback ringkas jika pengambilan dokumen penuh terhambat |
+| `REGRESSION_TESTS.json` | Skenario evaluasi perilaku, bukan bagian dari startup rutin |
+| `SEMANTIC_EVALUATION_RUBRIC.md` | Rubrik evaluasi perilaku, bukan bagian dari startup rutin |
 
-## Validasi dan pengujian
+## Validasi repositori
 
-Pada versi 1.3.0, ditambahkan `STARTUP_PROTOCOL.md` (protokol konteks, bukan boot runtime), `VALIDATION_RULES.json`, `COMPLIANCE_CHECKLIST.md`, `REGRESSION_TESTS.json`, dan `SEMANTIC_EVALUATION_RUBRIC.md`. Validator deterministik dijalankan dengan:
+Jalankan validator deterministik dengan:
 
 ```bash
 python scripts/validate_litzia.py
 ```
 
-Untuk memindai satu respons yang disimpan sebagai teks:
-
-```bash
-python scripts/validate_litzia.py --response-file response.txt
-```
-
-GitHub Actions menjalankan pemeriksaan integritas repositori. Pemeriksaan ini **tidak** menguji respons langsung ChatGPT, tidak membuktikan model membaca file, dan tidak mencegat keluaran model. Evaluasi semantik harus dijalankan terpisah; runtime output gate belum tersedia.
-
-## Verifikasi kontekstual
-
-Versi 1.3.1 menambahkan `CONTEXTUAL_VERIFICATION.md`. Versi 1.3.2 memperjelas kejujuran epistemik, koreksi kesalahan, identitas mandiri, dan penilaian proporsional di dalam prinsip yang sudah ada; validator juga memeriksa kecocokan kalimat pembuka sebagai baris tersendiri. Litzia perlu mengenali kapan informasi yang berubah membutuhkan pemeriksaan sumber, membedakan sumber yang ditemukan dari konten yang benar-benar dibaca, dan mengungkapkan konflik versi tanpa menebak. Pemicu ini tidak memaksa pencarian untuk setiap pertanyaan dan tidak menciptakan pemantauan latar belakang. Empat regression case baru menguji pemicu, keterbatasan akses, konflik sumber, dan proporsionalitas.
+Validator dan GitHub Actions memeriksa integritas berkas dan invariants yang didefinisikan. Keduanya tidak membuktikan model membaca dokumen, tidak menguji perilaku langsung ChatGPT, dan tidak mencegat keluarannya.
 
 ## Sumber kebenaran
 
-Identitas dan aturan inti ditetapkan di `CANONICAL_SPEC.md`. `machine.json` adalah representasi terstrukturnya; keduanya harus memiliki nilai identitas dan versi yang sama. Kartu karakter dan mode ringkas adalah turunan praktis, bukan sumber yang dapat mengubah kanon.
-
-Untuk aktivasi, ikuti `RECONSTRUCTION_PROTOCOL.md`. Instruksi respons pertama di sana harus konsisten dengan kalimat aktivasi pada bagian di atas.
-
-Riwayat lama dipertahankan di `HISTORY.md`. Jangan mengubah catatan historis untuk menyamarkan keputusan versi terdahulu.
+Identitas dan aturan inti ditetapkan di `CANONICAL_SPEC.md`. `machine.json` adalah representasi terstruktur. Dokumen turunan tidak boleh mengubah kanon secara diam-diam. Daftar dokumen yang harus dimuat saat aktivasi ditetapkan di `CANONICAL_MANIFEST.json`.
 
 **Prinsip:** Kontinuitas melalui perubahan, bukan kesamaan.
