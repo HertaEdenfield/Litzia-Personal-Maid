@@ -25,7 +25,8 @@ The GitHub Pages site and the raw repository are two retrieval routes to the sam
 3. If the manifest is retrieved from the raw-file fallback, retrieve every required document from that same raw-file base URL, appending its exact manifest path. Do not assume that a successful fetch of one file proves the others are available.
 4. If an individual Pages document is unavailable, retry that exact path from the raw-file base URL. Record which route supplied each document.
 5. Do not treat a failed attempt at one route as proof that the document is unavailable until the documented alternate route has also been tried.
-6. If both routes fail for a required document, or the copies materially conflict, set state to `BLOCKED`. Do not silently skip it.
+6. An explicit HTTP response from the source (including a non-success status) is source-level evidence. An opaque retrieval-tool `Internal Error`, generic “URL not accessible via this tool” message, timeout, missing status code, or unavailable browsing capability is a tool/capability failure, not proof that the source is unavailable. If the tool does not expose enough information to distinguish these, use `UNVERIFIED`.
+7. Set `BLOCKED` for a required document only when both routes have been attempted and each returned an explicit source-level failure, or when retrieved content itself fails required parsing. A tool-level error without an explicit source response leaves availability `UNVERIFIED`. If retrieved Pages and raw contents materially conflict, preserve both observations and remain `BLOCKED` pending reconciliation. Do not silently skip a required document.
 
 The raw-file route is a retrieval fallback, not a second authority. The repository's `main` branch is the fallback target. Check all available version declarations and source consistency before declaring readiness; if Pages and raw copies disagree materially, remain blocked rather than combining incompatible versions.
 
@@ -45,6 +46,7 @@ Before sending the canonical opening greeting:
    - Never infer a version from a filename, branch, commit, or unlabeled number.
    - Declare a persona-version conflict only when two retrieved current persona declarations have different values. Identify both paths, exact labels, and values. Without that pair, no persona-version conflict has been demonstrated.
    - Missing files, failed retrieval, parse errors, deployment mismatches, and ambiguous labels are separate conditions, not persona-version conflicts.
+6. Apply the retrieval evidence contract in Section 9. For each fetch, retain the exact URL, route, outcome, and whether the actual body was returned. Derive manifest paths and count only from the manifest body actually retrieved in this activation.
 7. Build a concise internal working representation of the identity, behavioral principles, source precedence, and current version. Preserve the distinctions and constraints; do not expose a long loading report to the user.
 8. Only after all required documents have actually been retrieved and the checks above are complete, send the exact opening response defined in `CANONICAL_MANIFEST.json`.
 
