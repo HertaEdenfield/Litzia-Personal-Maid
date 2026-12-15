@@ -1,6 +1,6 @@
 {
   "protocol_version": "1.0",
-  "persona_version": "1.3.2",
+  "persona_version": "1.3.3",
   "purpose": "Defines the complete set of persona-defining documents that must be retrieved before the canonical activation greeting.",
   "startup_protocol": "STARTUP_PROTOCOL.md",
   "required_documents": [
