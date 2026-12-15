@@ -140,7 +140,12 @@
       "REGRESSION_TESTS.json",
       "SEMANTIC_EVALUATION_RUBRIC.md",
       "scripts/validate_litzia.py",
-      ".github/workflows/litzia-validation.yml"
+      ".github/workflows/litzia-validation.yml",
+      "LITZIA_STARTUP_BUNDLE.md",
+      "GATE_SPEC.md",
+      "GATE_CHECKLIST.md",
+      "scripts/build_startup_bundle.py",
+      "tests/test_build_startup_bundle.py"
     ],
     "fallback_document": {
       "path": "LITZIA_COMPACT.md",

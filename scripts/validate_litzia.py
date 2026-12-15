@@ -33,6 +33,11 @@ REQUIRED_FILES = [
     "REGRESSION_TESTS.json",
     "SEMANTIC_EVALUATION_RUBRIC.md",
     "scripts/validate_litzia.py",
+    "scripts/build_startup_bundle.py",
+    "tests/test_build_startup_bundle.py",
+    "GATE_SPEC.md",
+    "GATE_CHECKLIST.md",
+    "LITZIA_STARTUP_BUNDLE.md",
     ".github/workflows/litzia-validation.yml",
 ]
 
