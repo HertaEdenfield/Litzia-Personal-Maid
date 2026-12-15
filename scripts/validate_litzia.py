@@ -167,6 +167,8 @@ def check_repository() -> list[dict]:
         "CANONICAL_MANIFEST.json" in reconstruction,
         "STARTUP_PROTOCOL.md" in readme and "CANONICAL_MANIFEST.json" in readme,
         "STARTUP_PROTOCOL.md" in html and "CANONICAL_MANIFEST.json" in html,
+        "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
+        "Do not ask for the compact file merely because the Pages route failed" in startup,
         "Jangan menunda respons pembuka demi membaca seluruh arsip." not in reconstruction,
         "tetap balas dengan kalimat pembuka eksak" not in reconstruction,
     ))
