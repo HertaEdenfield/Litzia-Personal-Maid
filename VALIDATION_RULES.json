@@ -11,7 +11,8 @@
     "retrieval_claim_requires_current_body": true,
     "opaque_tool_error_classification": "TOOL_ERROR; source availability remains UNVERIFIED unless an explicit source HTTP response is exposed.",
     "previous_session_claim_is_not_evidence": true,
-    "manifest_required_count_must_be_body_derived": true
+    "manifest_required_count_must_be_body_derived": true,
+    "material_source_conflict_requires_reconciliation": true
   },
   "repository_checks": [
     {
@@ -74,6 +75,16 @@
       "id": "repo.version_scope_evidence",
       "severity": "error",
       "description": "Startup protocol distinguishes active persona declarations from schema, policy, test, target, and historical metadata; conflict requires two retrieved differing current persona declarations."
+    },
+    {
+      "id": "repo.machine_manifest_sync",
+      "severity": "error",
+      "description": "The machine-readable startup file index matches the exact ordered required_documents paths in CANONICAL_MANIFEST.json."
+    },
+    {
+      "id": "repo.retrieval_evidence_contract",
+      "severity": "error",
+      "description": "Opaque tool failures remain UNVERIFIED; material Pages/raw body conflicts remain BLOCKED pending evidence-based reconciliation."
     }
   ],
   "response_checks": {
