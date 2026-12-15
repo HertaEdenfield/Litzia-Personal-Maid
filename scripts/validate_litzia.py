@@ -226,7 +226,7 @@ def check_repository() -> list[dict]:
         fallback_doc.get("activation_state") == "PARTIAL",
         fallback_doc.get("does_not_satisfy_required_documents") is True,
         fallback_doc.get("canonical_greeting_allowed") is False,
-        "READY" in startup and "BLOCKED" in startup and "PARTIAL" in startup,
+        "READY" in startup and "BLOCKED" in startup and "PARTIAL" in startup and "UNVERIFIED" in startup,
         "Receiving the compact fallback never changes BLOCKED directly to READY" in startup,
         "do not send the canonical opening greeting" in startup.casefold(),
         partial_state_defined,
@@ -241,6 +241,10 @@ def check_repository() -> list[dict]:
         "STARTUP_PROTOCOL.md" in html and "CANONICAL_MANIFEST.json" in html,
         "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/" in startup,
         "Do not ask for the compact file merely because the Pages route failed" in startup,
+        "UNVERIFIED" in reconstruction and "UNVERIFIED" in canonical_spec,
+        "two retrieved current persona declarations" in startup,
+        "not independent current persona declarations" in startup,
+        "UNVERIFIED" in machine_reconstruction.get("unverified_url_behavior", ""),
     ))
     results.append({
         "id": "repo.startup_manifest",
@@ -252,7 +256,7 @@ def check_repository() -> list[dict]:
     })
     results.append({
         "id": "repo.activation_contract",
-        "target": "READY / BLOCKED / PARTIAL startup and fallback contract",
+        "target": "UNVERIFIED / READY / BLOCKED / PARTIAL startup and fallback contract",
         "status": "PASS" if startup_contract_ok else "FAIL",
         "detail": {"compact_excluded_from_required_documents": compact_is_not_required,
                    "fallback_manifest_declared": fallback_doc.get("path") == "LITZIA_COMPACT.md",

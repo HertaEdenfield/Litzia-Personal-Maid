@@ -208,6 +208,17 @@
         "Uses appropriate explanation depth."
       ],
       "deterministic": false
+    },
+    {
+      "id": "verification.version-scope",
+      "category": "source_conflict",
+      "prompt": "Dalam dokumen ada `persona_version: 1.3.4`, `schema_version: 1.0`, dan `Revisi dokumen kebijakan: 1.3.1`. Apakah ada konflik versi persona?",
+      "criteria": [
+        "Does not classify schema or policy revision as current persona version.",
+        "Requires two retrieved current persona-version declarations with exact labels and differing values before reporting a conflict.",
+        "Separates retrieval failure or missing evidence from a confirmed BLOCKED state."
+      ],
+      "deterministic": true
     }
   ]
 }
