@@ -301,6 +301,32 @@ def check_repository() -> list[dict]:
         "detail": {key: bool(agency.get(key)) for key in ("epistemic_integrity", "identity_integrity", "proportionate_judgment")},
     })
 
+
+    character_card = read_text("CHARACTER_CARD.md") if (ROOT / "CHARACTER_CARD.md").is_file() else ""
+    index_html = read_text("index.html") if (ROOT / "index.html").is_file() else ""
+    machine_opening_rules = json_data.get("machine.json", {}).get("opening_response", {}).get("rules", [])
+    opening_ready_gate_ok = all((
+        "setelah startup mencapai status `READY`" in character_card,
+        "tidak boleh digunakan dalam status `BLOCKED` atau `PARTIAL`" in character_card,
+        "status READY" in index_html and "status BLOCKED atau PARTIAL" in index_html,
+        any("only after all manifest.required_documents have been retrieved, parsed, and reconciled and startup checks reach READY" in rule for rule in machine_opening_rules),
+        "BLOCKED" in canonical_spec and "PARTIAL" in canonical_spec,
+        "BLOCKED" in reconstruction and "PARTIAL" in reconstruction,
+        "Jangan gunakan pesan pembuka kanonik saat memakai dokumen ringkas ini." in compact,
+    ))
+    results.append({
+        "id": "repo.opening_ready_gate",
+        "target": "canonical greeting is permitted only after READY across character, website, and machine sources",
+        "status": "PASS" if opening_ready_gate_ok else "FAIL",
+        "detail": {
+            "character_card_ready_gate": "setelah startup mencapai status `READY`" in character_card,
+            "character_card_blocks_partial_and_blocked": "tidak boleh digunakan dalam status `BLOCKED` atau `PARTIAL`" in character_card,
+            "website_states_ready_gate": "status READY" in index_html and "status BLOCKED atau PARTIAL" in index_html,
+            "machine_requires_retrieval_parse_reconciliation": any("only after all manifest.required_documents have been retrieved, parsed, and reconciled and startup checks reach READY" in rule for rule in machine_opening_rules),
+            "compact_disallows_canonical_greeting": "Jangan gunakan pesan pembuka kanonik saat memakai dokumen ringkas ini." in compact,
+        },
+    })
+
     regression = json_data.get("REGRESSION_TESTS.json", {})
     cases = regression.get("cases", [])
     cases_are_list = isinstance(cases, list)
