@@ -10,7 +10,7 @@ STARTUP_NAME = "STARTUP_PROTOCOL.md"
 INDEX_NAME = "LITZIA_STARTUP_BUNDLE.md"
 PART_PREFIX = "LITZIA_STARTUP_PART_"
 SNAPSHOT_ROOT = "startup-bundles"
-LEGACY_PART_RE = re.compile(r"^LITZIA_STARTUP_PART_\\d+\\.md$")
+LEGACY_PART_RE = re.compile(r"^LITZIA_STARTUP_PART_\d+\.md$")
 BT = chr(96)
 
 def git_blob_sha1(data: bytes) -> str:
@@ -124,7 +124,7 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
         "READY requires complete current-session body retrieval for every part, successful parsing of structured sources, and completed reconciliation. Partial body, tool error, missing retrieval capability, or an unattempted part means UNVERIFIED. Use BLOCKED only under the explicit source/parse/conflict conditions in STARTUP_PROTOCOL.md. A model-facing instruction cannot guarantee that a host will retrieve every linked part.", "",
         "Activation remains possible with one initial URL, but the model must separately open all listed part URLs. Do not claim that opening this index automatically retrieves its linked parts.", ""])
     snapshot_index_url = f"{base}{INDEX_NAME}"
-    public_url_pattern = re.compile(r"https://raw\\.githubusercontent\\.com/HertaEdenfield/Litzia-Personal-Maid/main/(?:startup-bundles/[0-9a-f]{64}/)?LITZIA_STARTUP_BUNDLE\\.md")
+    public_url_pattern = re.compile(r"https://raw\.githubusercontent\.com/HertaEdenfield/Litzia-Personal-Maid/main/(?:startup-bundles/[0-9a-f]{64}/)?LITZIA_STARTUP_BUNDLE\.md")
     for public_name in ("README.md", "index.html"):
         public_path = root / public_name
         if public_path.is_file():
