@@ -334,7 +334,7 @@ def check_repository() -> list[dict]:
     })
 
     immutable_bundle_urls = re.findall(
-        r"https://raw\\.githubusercontent\\.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/[0-9a-f]{64}/LITZIA_STARTUP_BUNDLE\\.md",
+        r"https://raw\.githubusercontent\.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/[0-9a-f]{64}/LITZIA_STARTUP_BUNDLE\.md",
         html,
     )
     bundle_activation_ok = (
