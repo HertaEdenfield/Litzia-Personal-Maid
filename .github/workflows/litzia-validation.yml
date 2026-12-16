@@ -44,10 +44,13 @@ jobs:
         run: python scripts/validate_litzia.py
       - name: Run Retrieval Gate unit tests
         run: python -m unittest discover -s tests -v
-      - name: Verify committed startup bundle is current
+      - name: Verify committed startup outputs are current on pull requests
+        if: github.event_name == 'pull_request'
         run: python scripts/build_startup_bundle.py --check
-      - name: Generate consolidated startup bundle
+      - name: Generate startup index and document parts
         run: python scripts/build_startup_bundle.py --write
+      - name: Verify generated startup outputs
+        run: python scripts/build_startup_bundle.py --check
       - name: Commit refreshed bundle after a main-branch push
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
