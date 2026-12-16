@@ -12,7 +12,7 @@ PART_PREFIX = "LITZIA_STARTUP_PART_"
 BT = chr(96)
 
 def git_blob_sha1(data: bytes) -> str:
-    return hashlib.sha1(f"blob {len(data)}\\0".encode("ascii") + data).hexdigest()
+    return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 def safe_relative_path(value: object) -> str:
     if not isinstance(value, str) or not value.strip():
@@ -79,9 +79,9 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
                 f"## SOURCE FILE: {name}", "",
                 f"- GitHub blob SHA-1: {BT}{git_blob_sha1(data)}{BT}",
                 f"- UTF-8 bytes: {len(data)}", "",
-                f"{fence}{language}", source_text.rstrip("\\n"), fence, ""
+                f"{fence}{language}", source_text.rstrip("\n"), fence, ""
             ])
-        outputs[filename] = "\\n".join(lines).rstrip() + "\\n"
+        outputs[filename] = "\n".join(lines).rstrip() + "\n"
 
     base = "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/"
     lines = [
@@ -109,7 +109,7 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
     lines.extend(["", "## Honest status rule", "",
         "READY requires complete current-session body retrieval for every part, successful parsing of structured sources, and completed reconciliation. Partial body, tool error, missing retrieval capability, or an unattempted part means UNVERIFIED. Use BLOCKED only under the explicit source/parse/conflict conditions in STARTUP_PROTOCOL.md. A model-facing instruction cannot guarantee that a host will retrieve every linked part.", "",
         "Activation remains possible with one initial URL, but the model must separately open all listed part URLs. Do not claim that opening this index automatically retrieves its linked parts.", ""])
-    outputs[INDEX_NAME] = "\\n".join(lines)
+    outputs[INDEX_NAME] = "\n".join(lines)
     return outputs
 
 def render_bundle(root: Path = ROOT) -> str:
@@ -130,7 +130,7 @@ def main() -> int:
     existing_parts = {p.name for p in ROOT.glob(f"{PART_PREFIX}*.md")}
     if args.write:
         for name, content in generated.items():
-            (ROOT / name).write_text(content, encoding="utf-8", newline="\\n")
+            (ROOT / name).write_text(content, encoding="utf-8", newline="\n")
         for stale in existing_parts - expected:
             (ROOT / stale).unlink()
         print(f"Generated {len(generated)} files: compact index and {len(generated)-1} complete-document parts.")
