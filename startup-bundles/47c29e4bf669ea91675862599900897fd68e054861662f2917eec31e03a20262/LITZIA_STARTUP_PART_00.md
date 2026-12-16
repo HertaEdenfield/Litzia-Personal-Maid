@@ -1,6 +1,8 @@
 # Litzia Startup Part 00
 
 - Persona version: **1.3.4**
+- Snapshot ID: `47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262`
+- Cache policy: immutable content-addressed path; do not substitute a mutable main-branch file.
 - Retrieval rule: inspect the complete body of this part in the current session.
 - This part is one segment of a multi-part startup; it cannot establish READY by itself.
 
@@ -70,8 +72,8 @@
 
 ## SOURCE FILE: STARTUP_PROTOCOL.md
 
-- GitHub blob SHA-1: `607aadf06b15d242e1c8b681ef8940dad2efc556`
-- UTF-8 bytes: 14118
+- GitHub blob SHA-1: `75e705dfde5136a7d80b121675d5a8d0defbad31`
+- UTF-8 bytes: 16128
 
 `````text
 # Litzia — Session Startup Protocol
@@ -105,6 +107,17 @@ The GitHub Pages site and the raw repository are two retrieval routes to the sam
 7. Set `BLOCKED` for a required document only when both routes have been attempted and each returned an explicit source-level failure, or when retrieved content itself fails required parsing. A tool-level error without an explicit source response leaves availability `UNVERIFIED`. If retrieved Pages and raw contents materially conflict, preserve both observations and remain `BLOCKED` pending reconciliation. Do not silently skip a required document.
 
 The raw-file route is a retrieval fallback, not a second authority. The repository's `main` branch is the fallback target. Check all available version declarations and source consistency before declaring readiness; if Pages and raw copies disagree materially, remain blocked rather than combining incompatible versions.
+
+### Cache and immutable snapshot policy
+
+The mutable `main`-branch URLs and top-level `LITZIA_STARTUP_BUNDLE.md` resolver may be served from caches at different times. They are discovery pointers, not immutable evidence of the latest source state. The preferred startup entry is the content-addressed snapshot URL published by the current public activation page. Its path includes a SHA-256 snapshot ID derived from the exact ordered paths and bytes of the manifest, startup protocol, and required documents. Every part in that snapshot uses the same ID and immutable path; the builder never overwrites or deletes previously published snapshots.
+
+1. Open the pinned snapshot index and record its complete SHA-256 snapshot ID and persona version.
+2. Retrieve only the part URLs listed by that snapshot index. Confirm every part reports the same snapshot ID. Never combine parts from the mutable `main` branch, another snapshot ID, or a previous session.
+3. If a mutable URL and a pinned snapshot disagree, preserve both observations. Do not decide which is current from retrieval order alone; report the mismatch and keep `UNVERIFIED` until the current pinned entrypoint is established.
+4. A query-string cache buster may be attempted, but it is not a guarantee: a connector may strip query parameters or a cache may ignore them. A changed URL is not proof that returned bytes are fresh.
+5. GitHub, CDN, browser, and connector caches cannot be purged by this repository. Content-addressed URLs avoid overwriting an existing resource, so changed source bytes receive a new URL while old URLs remain reproducible. A stale resolver can still point to an older, internally consistent snapshot; do not call it the latest snapshot without comparison to the current public activation link.
+6. If a retrieval tool canonicalizes or rewrites the requested URL, record both requested and returned URLs. Do not claim that a query parameter bypassed cache unless returned content or metadata independently demonstrates it.
 
 ## 3. Required startup sequence
 

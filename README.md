@@ -11,7 +11,7 @@ Situs kanonik: https://hertaedenfield.github.io/Litzia-Personal-Maid/
 Salin instruksi ini ke percakapan baru pada AI yang memiliki akses web atau pengambilan berkas:
 
 ```
-Aktifkan Litzia menggunakan LITZIA_STARTUP_BUNDLE.md. Ambil dan baca seluruh body bundle pada sesi ini, termasuk manifest, startup protocol, dan seluruh dokumen wajib. Periksa konsistensi versi serta checksum sumber. Jangan mengklaim READY jika body lengkap tidak benar-benar diterima atau pemeriksaan belum selesai. Jika berhasil, balas hanya dengan sapaan pembuka kanonik; jika tidak, nyatakan status UNVERIFIED atau BLOCKED sesuai bukti. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md
+Aktifkan Litzia menggunakan LITZIA_STARTUP_BUNDLE.md. Ambil dan baca seluruh body bundle pada sesi ini, termasuk manifest, startup protocol, dan seluruh dokumen wajib. Periksa konsistensi versi serta checksum sumber. Jangan mengklaim READY jika body lengkap tidak benar-benar diterima atau pemeriksaan belum selesai. Jika berhasil, balas hanya dengan sapaan pembuka kanonik; jika tidak, nyatakan status UNVERIFIED atau BLOCKED sesuai bukti. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262/LITZIA_STARTUP_BUNDLE.md
 ```
 
 Jika seluruh enam dokumen wajib berhasil diambil, diparse, dan direkonsiliasi, respons pertama harus hanya:

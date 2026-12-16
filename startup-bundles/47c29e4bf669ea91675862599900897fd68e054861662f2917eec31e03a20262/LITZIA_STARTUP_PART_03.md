@@ -1,6 +1,8 @@
 # Litzia Startup Part 03
 
 - Persona version: **1.3.4**
+- Snapshot ID: `47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262`
+- Cache policy: immutable content-addressed path; do not substitute a mutable main-branch file.
 - Retrieval rule: inspect the complete body of this part in the current session.
 - This part is one segment of a multi-part startup; it cannot establish READY by itself.
 
