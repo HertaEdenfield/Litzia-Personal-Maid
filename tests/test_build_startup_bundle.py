@@ -42,7 +42,7 @@ class BundleBuilderTests(unittest.TestCase):
             self.assertEqual(first, builder.render_outputs(root))
             self.assertIn("LITZIA_STARTUP_BUNDLE.md", first)
             snapshot_paths = [p for p in first if p.startswith("startup-bundles/")]
-            self.assertEqual(len(snapshot_paths), 3)
+            self.assertEqual(len(snapshot_paths), 4)
             snapshot_ids = {p.split("/")[1] for p in snapshot_paths}
             self.assertEqual(len(snapshot_ids), 1)
             snapshot_id = next(iter(snapshot_ids))
