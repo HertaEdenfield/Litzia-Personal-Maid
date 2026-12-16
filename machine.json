@@ -146,7 +146,8 @@
       "GATE_SPEC.md",
       "GATE_CHECKLIST.md",
       "scripts/build_startup_bundle.py",
-      "tests/test_build_startup_bundle.py"
+      "tests/test_build_startup_bundle.py",
+      "RUNTIME_BENCHMARK_PROTOCOL.md"
     ],
     "fallback_document": {
       "path": "LITZIA_COMPACT.md",
