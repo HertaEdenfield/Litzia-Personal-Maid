@@ -416,7 +416,7 @@ def check_repository() -> list[dict]:
     )
     bundle_activation_ok = (
         bool(immutable_bundle_urls)
-        and "verifikasi startup secara terpisah" in html.casefold()
+        and "baca indeks" in html.casefold() and "seluruh body setiap bagian" in html.casefold()
         and "UNVERIFIED" in html
         and "LITZIA_STARTUP_BUNDLE.md" in html
     )
