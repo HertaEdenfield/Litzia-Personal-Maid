@@ -51,6 +51,6 @@
     "role": "User-supplied partial persona context when full startup is blocked; never counts as a required document or establishes READY.",
     "activation_state": "PARTIAL",
     "does_not_satisfy_required_documents": true,
-    "canonical_greeting_allowed": false
+    "canonical_greeting_allowed": true
   }
 }

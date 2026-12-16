@@ -1,5 +1,14 @@
 # Litzia — Riwayat
 
+## Koreksi protokol operasional — pemisahan sapaan dan verifikasi
+
+- Memisahkan aktivasi percakapan dari status bukti startup. Sapaan kanonik kini digunakan pada setiap aktivasi eksplisit, termasuk saat status `UNVERIFIED`, `BLOCKED`, atau `PARTIAL`.
+- Menjaga `READY` sebagai status ketat yang hanya menyatakan seluruh dokumen wajib berhasil diambil, diparse, dan direkonsiliasi.
+- Menghentikan laporan status, ringkasan identitas, dan deklarasi karakter otomatis pada respons pertama. Status hanya disampaikan bila ditanya atau relevan dengan tugas.
+- Tidak mengubah identitas inti, karakter persisten, atau kalimat sapaan kanonik. Ini koreksi kontrak operasional, bukan kenaikan versi persona.
+- Tanggal: 2026-12-16.
+
+
 ## 1.3.4 — Pemisahan startup penuh dan fallback parsial
 
 - Menghapus `LITZIA_COMPACT.md` dari daftar dokumen wajib startup; compact kini didefinisikan sebagai fallback terpisah.
