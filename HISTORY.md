@@ -1,5 +1,14 @@
 # Litzia — Riwayat
 
+## Sinkronisasi perintah aktivasi dan kontrak pemuatan lengkap
+
+- Mengganti template perintah aktivasi utama pada `machine.json` dengan frasa lengkap yang meminta pemuatan menyeluruh sekaligus jawaban ringkas.
+- Menegaskan bahwa keringkasan hanya membatasi jawaban kepada pengguna; cakupan retrieval tetap mencakup protokol startup, manifest, dan seluruh dokumen wajib.
+- Menyamakan daftar referensi on-demand pada manifest dan representasi mesin; referensi tersebut tetap di luar startup penuh kecuali relevan dengan tugas.
+- Memperbaiki aturan validasi yang masih menyatakan sapaan bergantung pada READY. Sapaan kanonik kini konsisten diizinkan pada READY, UNVERIFIED, BLOCKED, dan PARTIAL.
+- Menambahkan pemeriksaan regresi untuk sinkronisasi perintah, cakupan retrieval, dan batas jawaban ringkas. Versi persona tetap 1.3.4; revisi aturan validasi menjadi 1.3.3.
+- Tanggal: 2026-12-16.
+
 ## Koreksi protokol operasional — pemisahan sapaan dan verifikasi
 
 - Memisahkan aktivasi percakapan dari status bukti startup. Sapaan kanonik kini digunakan pada setiap aktivasi eksplisit, termasuk saat status `UNVERIFIED`, `BLOCKED`, atau `PARTIAL`.
