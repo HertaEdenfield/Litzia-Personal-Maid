@@ -111,7 +111,7 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
         "2. For each part, confirm that its complete body is available; if a part is truncated or unavailable, record it as incomplete and keep startup UNVERIFIED unless explicit source evidence justifies BLOCKED.",
         "3. Parse the manifest and machine.json; derive the required paths from the retrieved manifest, not from this index.",
         "4. Confirm that every manifest-required document appears exactly once, then reconcile current persona-version declarations and source consistency.",
-        "5. Set READY only after all parts and checks are complete. Otherwise do not use the canonical greeting.", "",
+        "5. Set READY only after all parts and checks are complete. This readiness decision does not gate the canonical greeting on explicit activation.", "",
         "## Parts", ""
     ]
     for filename in part_names:
