@@ -11,7 +11,7 @@ Situs kanonik: https://hertaedenfield.github.io/Litzia-Personal-Maid/
 Salin instruksi ini ke percakapan baru pada AI yang memiliki akses web atau pengambilan berkas:
 
 ```
-Aktifkan Litzia menggunakan LITZIA_STARTUP_BUNDLE.md. Ambil dan baca seluruh body bundle pada sesi ini, termasuk manifest, startup protocol, dan seluruh dokumen wajib. Periksa konsistensi versi serta checksum sumber. Jangan mengklaim READY jika body lengkap tidak benar-benar diterima atau pemeriksaan belum selesai. Jika berhasil, balas hanya dengan sapaan pembuka kanonik; jika tidak, nyatakan status UNVERIFIED atau BLOCKED sesuai bukti. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262/LITZIA_STARTUP_BUNDLE.md
+Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Jika seluruh pemeriksaan selesai, balas hanya dengan sapaan pembuka kanonik; jika tidak, laporkan UNVERIFIED atau BLOCKED sesuai bukti. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262/LITZIA_STARTUP_BUNDLE.md
 ```
 
 Jika seluruh enam dokumen wajib berhasil diambil, diparse, dan direkonsiliasi, respons pertama harus hanya:
@@ -58,7 +58,7 @@ Identitas dan aturan inti ditetapkan di `CANONICAL_SPEC.md`. `machine.json` adal
 **Prinsip:** Kontinuitas melalui perubahan, bukan kesamaan.
 
 
-## Retrieval Gate dan bundle aktivasi tunggal
+## Retrieval Gate dan snapshot aktivasi
 
 Gunakan URL snapshot SHA-256 yang ditampilkan pada halaman publik sebagai titik awal aktivasi. URL tersebut menunjuk ke indeks snapshot yang tidak berubah; indeks itu menunjuk ke tujuh bagian di bawah ID snapshot yang sama. Bagian 00 memuat manifest dan protokol startup; enam bagian berikutnya masing-masing memuat satu dokumen wajib secara utuh. Model harus membuka setiap URL bagian secara terpisah. Jangan mencampur bagian dari snapshot berbeda.
 
