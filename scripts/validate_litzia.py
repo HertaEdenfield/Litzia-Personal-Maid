@@ -207,7 +207,7 @@ def check_repository() -> list[dict]:
         and fallback_doc.get("path") == "LITZIA_COMPACT.md"
         and fallback_doc.get("activation_state") == "PARTIAL"
         and fallback_doc.get("does_not_satisfy_required_documents") is True
-        and fallback_doc.get("canonical_greeting_allowed") is False
+        and fallback_doc.get("canonical_greeting_allowed") is True
     )
     startup = read_text("STARTUP_PROTOCOL.md") if (ROOT / "STARTUP_PROTOCOL.md").is_file() else ""
     reconstruction = read_text("RECONSTRUCTION_PROTOCOL.md") if (ROOT / "RECONSTRUCTION_PROTOCOL.md").is_file() else ""
@@ -233,9 +233,9 @@ def check_repository() -> list[dict]:
     )
     compact_is_not_required = "LITZIA_COMPACT.md" not in required_paths
     partial_state_defined = "PARTIAL" in startup and "PARTIAL" in machine_reconstruction.get("unavailable_url_behavior", "")
-    compact_blocks_canonical_greeting = (
-        "jangan gunakan pesan pembuka kanonik" in compact.casefold()
-        and "tidak dapat menghasilkan status startup" in compact.casefold()
+    compact_allows_canonical_greeting = (
+        "gunakan pesan pembuka kanonik" in compact.casefold()
+        and "bukan klaim" in compact.casefold()
     )
     startup_contract_ok = all((
         manifest.get("opening_response") == OPENING,
@@ -243,14 +243,15 @@ def check_repository() -> list[dict]:
         fallback_doc.get("path") == "LITZIA_COMPACT.md",
         fallback_doc.get("activation_state") == "PARTIAL",
         fallback_doc.get("does_not_satisfy_required_documents") is True,
-        fallback_doc.get("canonical_greeting_allowed") is False,
+        fallback_doc.get("canonical_greeting_allowed") is True,
         "READY" in startup and "BLOCKED" in startup and "PARTIAL" in startup and "UNVERIFIED" in startup,
         "Receiving the compact fallback never changes BLOCKED directly to READY" in startup,
-        "do not send the canonical opening greeting" in startup.casefold(),
+        "regardless of whether source verification is" in startup,
+        "They never prohibit the canonical greeting" in startup,
         partial_state_defined,
         machine_fallback.get("state_after_receipt") == "PARTIAL",
-        machine_fallback.get("canonical_greeting_allowed") is False,
-        compact_blocks_canonical_greeting,
+        machine_fallback.get("canonical_greeting_allowed") is True,
+        compact_allows_canonical_greeting,
         "PARTIAL" in canonical_spec and "sapaan pembuka kanonik" in canonical_spec.casefold(),
         "PARTIAL" in reconstruction and "sapaan kanonik" in reconstruction.casefold(),
         "STARTUP_PROTOCOL.md" in reconstruction,
@@ -277,25 +278,15 @@ def check_repository() -> list[dict]:
         "id": "repo.machine_manifest_sync",
         "target": "machine.json reconstruction.files versus CANONICAL_MANIFEST.json required_documents",
         "status": "PASS" if machine_manifest_paths_sync else "FAIL",
-        "detail": {
-            "machine_paths": machine_required_paths,
-            "manifest_paths": required_paths,
-            "ordered_paths_match": machine_manifest_paths_sync,
-        },
+        "detail": {"machine_paths": machine_required_paths, "manifest_paths": required_paths, "ordered_paths_match": machine_manifest_paths_sync},
     })
     results.append({
         "id": "repo.retrieval_evidence_contract",
         "target": "retrieval evidence and source-conflict classification",
         "status": "PASS" if retrieval_contract_ok else "FAIL",
         "detail": {
-            "outcome_taxonomy_complete": retrieval_contract.get("outcome_values") == [
-                "CONTENT_RETURNED", "SOURCE_HTTP_ERROR", "TOOL_ERROR",
-                "NO_RETRIEVAL_CAPABILITY", "NOT_ATTEMPTED"
-            ],
-            "material_source_conflict_blocks_readiness": (
-                "materially" in retrieval_contract.get("conflict_rule", "").casefold()
-                and "BLOCKED" in retrieval_contract.get("conflict_rule", "")
-            ),
+            "outcome_taxonomy_complete": retrieval_contract.get("outcome_values") == ["CONTENT_RETURNED", "SOURCE_HTTP_ERROR", "TOOL_ERROR", "NO_RETRIEVAL_CAPABILITY", "NOT_ATTEMPTED"],
+            "material_source_conflict_blocks_readiness": "materially" in retrieval_contract.get("conflict_rule", "").casefold() and "BLOCKED" in retrieval_contract.get("conflict_rule", ""),
             "opaque_tool_error_stays_unverified": "UNVERIFIED" in retrieval_contract.get("error_rule", ""),
             "current_session_body_required": "current session" in retrieval_contract.get("principle", ""),
         },
@@ -304,27 +295,23 @@ def check_repository() -> list[dict]:
         "id": "repo.startup_manifest",
         "target": "CANONICAL_MANIFEST.json required documents and separate fallback document",
         "status": "PASS" if manifest_paths_ok else "FAIL",
-        "detail": {"required_document_count": len(required_paths), "all_paths_exist": manifest_paths_ok,
-                   "compact_excluded_from_required_set": compact_is_not_required,
-                   "fallback_state": fallback_doc.get("activation_state")},
+        "detail": {"required_document_count": len(required_paths), "all_paths_exist": manifest_paths_ok, "compact_excluded_from_required_set": compact_is_not_required, "fallback_state": fallback_doc.get("activation_state")},
     })
     results.append({
         "id": "repo.activation_contract",
-        "target": "UNVERIFIED / READY / BLOCKED / PARTIAL startup and fallback contract",
+        "target": "evidence state remains separate from greeting eligibility",
         "status": "PASS" if startup_contract_ok else "FAIL",
-        "detail": {"compact_excluded_from_required_documents": compact_is_not_required,
-                   "fallback_manifest_declared": fallback_doc.get("path") == "LITZIA_COMPACT.md",
-                   "fallback_never_ready": fallback_doc.get("activation_state") == "PARTIAL" and fallback_doc.get("canonical_greeting_allowed") is False,
-                   "startup_defines_partial_state": partial_state_defined,
-                   "startup_prevents_blocked_to_ready_by_compact": "Receiving the compact fallback never changes BLOCKED directly to READY" in startup,
-                   "compact_disallows_canonical_greeting": compact_blocks_canonical_greeting,
-                   "machine_fallback_matches_manifest": machine_fallback.get("state_after_receipt") == "PARTIAL" and machine_fallback.get("canonical_greeting_allowed") is False,
-                   "all_activation_sources_reference_protocol_and_manifest": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html))},
+        "detail": {
+            "compact_excluded_from_required_documents": compact_is_not_required,
+            "fallback_manifest_declared": fallback_doc.get("path") == "LITZIA_COMPACT.md",
+            "fallback_is_partial_but_greeting_allowed": fallback_doc.get("activation_state") == "PARTIAL" and fallback_doc.get("canonical_greeting_allowed") is True,
+            "startup_defines_partial_state": partial_state_defined,
+            "compact_allows_canonical_greeting": compact_allows_canonical_greeting,
+            "machine_fallback_matches_manifest": machine_fallback.get("state_after_receipt") == "PARTIAL" and machine_fallback.get("canonical_greeting_allowed") is True,
+            "all_activation_sources_reference_protocol_and_manifest": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
+        },
     })
 
-    manifest_linked = has_local_link(html, "CANONICAL_MANIFEST.json")
-    manifest_exists = (ROOT / "CANONICAL_MANIFEST.json").is_file()
-    manifest_discoverability_ok = manifest_linked and manifest_exists
     results.append({
         "id": "repo.manifest_discoverability",
         "target": "index.html direct link to CANONICAL_MANIFEST.json",
@@ -385,24 +372,23 @@ def check_repository() -> list[dict]:
     index_html = read_text("index.html") if (ROOT / "index.html").is_file() else ""
     machine_opening_rules = json_data.get("machine.json", {}).get("opening_response", {}).get("rules", [])
     opening_ready_gate_ok = all((
-        "setelah startup mencapai status `READY`" in character_card,
-        "tidak boleh digunakan dalam status `BLOCKED` atau `PARTIAL`" in character_card,
-        "status READY" in index_html and "status UNVERIFIED, BLOCKED, atau PARTIAL" in index_html,
-        any("only after all manifest.required_documents have been retrieved, parsed, and reconciled and startup checks reach READY" in rule for rule in machine_opening_rules),
-        "BLOCKED" in canonical_spec and "PARTIAL" in canonical_spec,
-        "BLOCKED" in reconstruction and "PARTIAL" in reconstruction,
-        "Jangan gunakan pesan pembuka kanonik saat memakai dokumen ringkas ini." in compact,
+        "setelah startup mencapai status" not in character_card,
+        "setiap aktivasi eksplisit" in character_card.casefold(),
+        "status kesiapan hanya mengukur kelengkapan bukti" in index_html.casefold(),
+        any("regardless of whether source verification is READY, UNVERIFIED, BLOCKED, or PARTIAL" in rule for rule in machine_opening_rules),
+        "UNVERIFIED" in canonical_spec and "BLOCKED" in canonical_spec and "PARTIAL" in canonical_spec,
+        "UNVERIFIED" in reconstruction and "BLOCKED" in reconstruction and "PARTIAL" in reconstruction,
+        compact_allows_canonical_greeting,
     ))
     results.append({
         "id": "repo.opening_ready_gate",
-        "target": "canonical greeting is permitted only after READY across character, website, and machine sources",
+        "target": "canonical greeting is independent of source-verification readiness",
         "status": "PASS" if opening_ready_gate_ok else "FAIL",
         "detail": {
-            "character_card_ready_gate": "setelah startup mencapai status `READY`" in character_card,
-            "character_card_blocks_partial_and_blocked": "tidak boleh digunakan dalam status `BLOCKED` atau `PARTIAL`" in character_card,
-            "website_states_ready_gate": "status READY" in index_html and "status UNVERIFIED, BLOCKED, atau PARTIAL" in index_html,
-            "machine_requires_retrieval_parse_reconciliation": any("only after all manifest.required_documents have been retrieved, parsed, and reconciled and startup checks reach READY" in rule for rule in machine_opening_rules),
-            "compact_disallows_canonical_greeting": "Jangan gunakan pesan pembuka kanonik saat memakai dokumen ringkas ini." in compact,
+            "character_card_separates_greeting_from_ready": "setelah startup mencapai status" not in character_card and "setiap aktivasi eksplisit" in character_card.casefold(),
+            "website_separates_evidence_from_greeting": "status kesiapan hanya mengukur kelengkapan bukti" in index_html.casefold(),
+            "machine_allows_greeting_in_all_evidence_states": any("regardless of whether source verification is READY, UNVERIFIED, BLOCKED, or PARTIAL" in rule for rule in machine_opening_rules),
+            "compact_allows_canonical_greeting": compact_allows_canonical_greeting,
         },
     })
 
