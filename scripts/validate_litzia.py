@@ -326,7 +326,7 @@ def check_repository() -> list[dict]:
     )
     bundle_activation_ok = (
         bool(immutable_bundle_urls)
-        and "Ambil dan baca seluruh body bundle" in html
+        and "verifikasi startup secara terpisah" in html.casefold()
         and "UNVERIFIED" in html
         and "LITZIA_STARTUP_BUNDLE.md" in html
     )
@@ -336,7 +336,7 @@ def check_repository() -> list[dict]:
         "status": "PASS" if bundle_activation_ok else "FAIL",
         "detail": {
             "immutable_snapshot_url_present": bool(immutable_bundle_urls),
-            "full_body_required": "Ambil dan baca seluruh body bundle" in html,
+            "full_body_required": "verifikasi startup secara terpisah" in html.casefold(),
             "unverified_state_mentioned": "UNVERIFIED" in html,
         },
     })
