@@ -161,21 +161,17 @@ def main() -> int:
         print(f"Chunked Retrieval Gate build failed: {exc}", file=sys.stderr)
         return 1
     expected = set(generated)
-    existing_parts = {p.name for p in ROOT.glob(f"{PART_PREFIX}*.md") if LEGACY_PART_RE.match(p.name)}
     if args.write:
         for name, content in generated.items():
             target = ROOT / safe_relative_path(name)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8", newline="\n")
-        for stale in existing_parts - expected:
-            (ROOT / stale).unlink()
         print(f"Generated mutable resolver and {len(generated)-1} immutable snapshot files; older snapshots are retained.")
         return 0
     stale_content = [name for name, content in generated.items()
                      if not (ROOT / name).is_file() or (ROOT / name).read_text(encoding="utf-8") != content]
-    obsolete = sorted(existing_parts - expected)
-    if stale_content or obsolete:
-        print(f"Chunked Retrieval Gate check failed: stale/missing={stale_content}; obsolete={obsolete}. Run --write.", file=sys.stderr)
+    if stale_content:
+        print(f"Chunked Retrieval Gate check failed: stale/missing={stale_content}. Run --write.", file=sys.stderr)
         return 1
     print(f"Chunked Retrieval Gate check passed: {len(generated)} generated files are current.")
     return 0
