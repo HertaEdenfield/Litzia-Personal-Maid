@@ -119,6 +119,12 @@ Separate four layers in the answer: (1) base GPT model capability, (2) tools and
 
 This preview is not a required startup document, does not contribute to READY, does not change persona version, and does not amend canonical identity or behavior. If unavailable, explain only what can be established from current evidence; do not pretend it was consulted.
 
+## 8B. Runtime benchmark protocol (on demand)
+
+When the user asks to empirically test GPT/ChatGPT runtime capabilities, compare anonymous and signed-in ChatGPT, or continue the Litzia runtime benchmark, consult `RUNTIME_BENCHMARK_PROTOCOL.md`. It defines observable tests, controls, repetitions, evidence grades, and reporting rules. Keep anonymous ChatGPT, signed-in ChatGPT, Projects, and API configurations as separate test conditions. Do not use repository CI or model self-reports as evidence that runtime tests passed.
+
+This protocol is non-canonical and on-demand. It is not part of `required_documents`, does not contribute to READY, does not change persona version, and does not establish that any test has been run. Report only results supported by actual transcripts and source/tool evidence.
+
 ## 9. Retrieval evidence contract
 
 Apply this contract to every startup fetch and every later claim that a repository document was read.
