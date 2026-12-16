@@ -13,7 +13,7 @@
 
 - Menghapus `LITZIA_COMPACT.md` dari daftar dokumen wajib startup; compact kini didefinisikan sebagai fallback terpisah.
 - Menambahkan status `PARTIAL` setelah pengguna memberikan compact fallback ketika startup penuh terhambat.
-- Menegaskan bahwa PARTIAL tidak mengizinkan sapaan kanonik, tidak membuktikan pemuatan dokumen wajib, dan hanya mendukung respons berdasarkan konteks yang tersedia.
+- Pada saat rilis 1.3.4, aturan awal masih mengunci sapaan kanonik sampai READY. Ketentuan historis ini kemudian digantikan oleh koreksi protokol 16 Desember 2026 yang memisahkan sapaan dari status bukti.
 - Menetapkan bahwa PARTIAL hanya dapat berubah menjadi READY setelah seluruh dokumen wajib berhasil diambil, diparse, dan direkonsiliasi.
 - Menyelaraskan manifest, protokol startup, spesifikasi, representasi mesin, mode tempel, halaman publik, dan validator.
 - Tanggal: 2026-12-16.
