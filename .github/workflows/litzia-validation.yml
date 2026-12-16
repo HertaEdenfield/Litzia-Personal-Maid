@@ -19,7 +19,6 @@ on:
       - "GATE_SPEC.md"
       - "GATE_CHECKLIST.md"
       - "LITZIA_STARTUP_BUNDLE.md"
-      - "LITZIA_STARTUP_PART_*.md"
       - "startup-bundles/**"
       - ".github/workflows/litzia-validation.yml"
   pull_request:
@@ -52,10 +51,10 @@ jobs:
       - name: Commit refreshed snapshot after a main-branch push
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
-          if ! git diff --quiet -- LITZIA_STARTUP_BUNDLE.md LITZIA_STARTUP_PART_*.md startup-bundles README.md index.html; then
+          if ! git diff --quiet -- LITZIA_STARTUP_BUNDLE.md startup-bundles README.md index.html; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A -- LITZIA_STARTUP_BUNDLE.md LITZIA_STARTUP_PART_*.md startup-bundles README.md index.html
+            git add -A -- LITZIA_STARTUP_BUNDLE.md startup-bundles README.md index.html
             git commit -m "chore: publish immutable Litzia startup snapshot"
             git push
           else

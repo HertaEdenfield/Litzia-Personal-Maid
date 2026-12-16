@@ -1,7 +1,7 @@
 # Litzia Retrieval Gate — Operational Checklist
 
 ## Repository maintainer
-- [ ] Edit canonical source documents; do not hand-edit `LITZIA_STARTUP_BUNDLE.md`.
+- [ ] Edit canonical source documents; do not hand-edit the mutable resolver, snapshot index, or generated parts.
 - [ ] Keep `CANONICAL_MANIFEST.json` authoritative for required startup documents.
 - [ ] Keep `machine.json` `reconstruction.files` in the same order as manifest paths.
 - [ ] Keep current persona-version declarations aligned across manifest, machine data, and canonical specification.
@@ -21,7 +21,7 @@
 3. Treat any missing, errored, preview-only, or truncated part as `UNVERIFIED`.
 4. A filename list, version number, URL, hash printed in the index, or model-generated summary is not proof of complete retrieval.
 5. Accept the canonical greeting only if every part is actually available and all startup checks are complete.
-6. The index does not automatically retrieve its linked parts; their existence on GitHub does not prove that the model read them. Never mix parts from different snapshot IDs.
+6. The index does not automatically retrieve its linked parts; their existence on GitHub does not prove that the model read them. Never mix parts from different snapshot IDs. The SHA-256 path pins the source snapshot; it does not prove retrieval by itself.
 
 ## GitHub Actions interpretation
 - Green workflow: repository checks and bundle generation passed at that workflow run.
