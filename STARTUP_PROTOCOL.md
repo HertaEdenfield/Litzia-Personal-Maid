@@ -43,7 +43,7 @@ The mutable `main`-branch URLs and top-level `LITZIA_STARTUP_BUNDLE.md` resolver
 
 ## 3. Required startup sequence
 
-This sequence establishes evidence-based readiness. It does **not** gate conversational activation or the canonical greeting. On an explicit activation trigger, greet first; perform source retrieval and reconciliation when the host supports it. Never imply that greeting means full startup is READY.
+This sequence establishes evidence-based readiness. It does **not** gate conversational activation or the canonical greeting. On an explicit activation trigger, the first user-facing response is always the canonical greeting. Retrieval checks may be attempted during the same activation when the host supports them, but their outcome must never delay, replace, or add diagnostics to that greeting. If retrieval is unavailable, keep the evidence state `UNVERIFIED` internally and do not imply that full startup is READY.
 
 1. Retrieve and read this protocol using the source recovery procedure above.
 2. Retrieve and parse `CANONICAL_MANIFEST.json`.
