@@ -16,6 +16,8 @@
 - [ ] Confirm the public activation text requires separately retrieving every part and preserves `UNVERIFIED` when evidence is incomplete.
 
 ## User activation
+
+Use the complete request `https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya`. The completeness phrase applies to source retrieval; the brevity phrase applies only to the user-facing reply.
 1. Use the pinned snapshot index URL published on the current public activation page or in README. The root raw index is only a mutable resolver.
 2. Record the snapshot ID and retrieve every part URL listed by that immutable snapshot index separately. Confirm all parts report the same ID.
 3. Treat any missing, errored, preview-only, or truncated part as `UNVERIFIED`; this affects evidence status only, not the greeting or ability to continue.
