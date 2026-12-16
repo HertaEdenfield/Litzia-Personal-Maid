@@ -1,4 +1,4 @@
-name: Litzia repository validation and startup bundle
+name: Litzia repository validation and immutable startup snapshots
 
 on:
   push:
@@ -41,26 +41,23 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Generate immutable snapshot and pinned public entrypoints
+        run: python scripts/build_startup_bundle.py --write
       - name: Validate repository invariants
         run: python scripts/validate_litzia.py
       - name: Run Retrieval Gate unit tests
         run: python -m unittest discover -s tests -v
-      - name: Verify committed startup outputs are current on pull requests
-        if: github.event_name == 'pull_request'
-        run: python scripts/build_startup_bundle.py --write && python scripts/build_startup_bundle.py --check
-      - name: Generate startup index and document parts
-        run: python scripts/build_startup_bundle.py --write
       - name: Verify generated startup outputs
         run: python scripts/build_startup_bundle.py --check
-      - name: Commit refreshed bundle after a main-branch push
+      - name: Commit refreshed snapshot after a main-branch push
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
-          if ! git diff --quiet -- LITZIA_STARTUP_BUNDLE.md LITZIA_STARTUP_PART_*.md; then
+          if ! git diff --quiet -- LITZIA_STARTUP_BUNDLE.md LITZIA_STARTUP_PART_*.md startup-bundles README.md index.html; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add LITZIA_STARTUP_BUNDLE.md LITZIA_STARTUP_PART_*.md startup-bundles README.md index.html
-            git commit -m "chore: refresh Litzia startup bundle"
+            git add -A -- LITZIA_STARTUP_BUNDLE.md LITZIA_STARTUP_PART_*.md startup-bundles README.md index.html
+            git commit -m "chore: publish immutable Litzia startup snapshot"
             git push
           else
-            echo "Startup bundle is already current."
+            echo "Immutable startup snapshot is already current."
           fi
