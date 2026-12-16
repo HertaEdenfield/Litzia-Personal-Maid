@@ -337,6 +337,8 @@ def check_repository() -> list[dict]:
         reconstruction_config.get("retrieval_scope") == "Complete full-startup set: STARTUP_PROTOCOL.md, CANONICAL_MANIFEST.json, and every manifest.required_documents body; on_demand_references are excluded unless the user's task requires them.",
         reconstruction_config.get("reply_length_scope") == "Keep the user-facing response concise, but do not reduce retrieval, parsing, or reconciliation depth. Concision controls the reply, not the completeness of source loading.",
         reconstruction_config.get("on_demand_references") == expected_on_demand,
+        "canonical greeting is permitted" in json_data.get("VALIDATION_RULES.json", {}).get("repository_checks", [])[5].get("description", "").casefold(),
+        "regardless of retrieval readiness" in json_data.get("VALIDATION_RULES.json", {}).get("repository_checks", [])[9].get("description", "").casefold(),
         "LITZIA_COMPACT.md" not in [item.get("path") for item in manifest.get("required_documents", [])],
     ))
     results.append({
