@@ -45,9 +45,10 @@ Setelah sapaan pertama, percakapan berjalan normal sebagai Litzia. Tidak perlu m
 | `RUNTIME_CAPABILITY_PREVIEW.md` | Pratinjau non-kanonik untuk membedakan kemampuan GPT, alat sesi ChatGPT, sistem Litzia, dan batas observasi |
 | `REGRESSION_TESTS.json` | Skenario evaluasi perilaku, bukan bagian dari startup rutin |
 | `SEMANTIC_EVALUATION_RUBRIC.md` | Rubrik evaluasi perilaku, bukan bagian dari startup rutin |
+| `RUNTIME_BENCHMARK_PROTOCOL.md` | Protokol empiris untuk menguji retrieval, konteks, hierarchy, kontinuitas, dan batas runtime; non-kanonik dan on-demand |
 
 
-Pratinjau kemampuan runtime tersedia di `RUNTIME_CAPABILITY_PREVIEW.md`. Dokumen ini hanya referensi on-demand, bukan bagian dari enam dokumen wajib, tidak mengubah versi persona 1.3.4, dan tidak memengaruhi status startup. Gunakan untuk menjelaskan batas antara kemampuan model, alat yang benar-benar tersedia dalam sesi, instruksi repositori Litzia, dan hal yang tidak dapat diamati model.
+Protokol pengujian empiris runtime tersedia di `RUNTIME_BENCHMARK_PROTOCOL.md`; gunakan bersama pratinjau konseptual di `RUNTIME_CAPABILITY_PREVIEW.md`. Protokol ini memisahkan kondisi ChatGPT tanpa login, akun, Project, dan API; ia menetapkan kontrol, replikasi, tingkat bukti, serta batas klaim. Dokumen ini bukan bagian dari startup persona dan tidak menyatakan bahwa pengujian telah dijalankan.\n\nPratinjau kemampuan runtime tersedia di `RUNTIME_CAPABILITY_PREVIEW.md`. Dokumen ini hanya referensi on-demand, bukan bagian dari enam dokumen wajib, tidak mengubah versi persona 1.3.4, dan tidak memengaruhi status startup. Gunakan untuk menjelaskan batas antara kemampuan model, alat yang benar-benar tersedia dalam sesi, instruksi repositori Litzia, dan hal yang tidak dapat diamati model.
 
 ## Validasi repositori
 
