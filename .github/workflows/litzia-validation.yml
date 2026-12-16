@@ -18,6 +18,12 @@ on:
       - "index.html"
       - "llms.txt"
       - "RUNTIME_CAPABILITY_PREVIEW.md"
+      - "LITZIA_COMPACT.md"
+      - "VALIDATION_RULES.json"
+      - "REGRESSION_TESTS.json"
+      - "COMPLIANCE_CHECKLIST.md"
+      - "SEMANTIC_EVALUATION_RUBRIC.md"
+      - "benchmark.md"
       - "GATE_SPEC.md"
       - "GATE_CHECKLIST.md"
       - "LITZIA_STARTUP_BUNDLE.md"
@@ -26,6 +32,10 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: litzia-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
