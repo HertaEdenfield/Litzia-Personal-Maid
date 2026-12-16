@@ -7,14 +7,15 @@ Retrieval Gate reduces separate retrieval operations by consolidating the startu
 ## Components
 
 1. Canonical sources: `CANONICAL_MANIFEST.json`, `STARTUP_PROTOCOL.md`, and the manifest's `required_documents`.
-2. Bundle builder: `scripts/build_startup_bundle.py` validates source relationships and deterministically renders `LITZIA_STARTUP_BUNDLE.md`.
-3. GitHub Actions: runs repository validation and builder tests, then refreshes the bundle on pushes to `main`.
-4. ChatGPT activation: receives one raw GitHub URL and must inspect the complete returned body before claiming retrieval.
+2. Builder: `scripts/build_startup_bundle.py` validates source relationships and deterministically renders a compact `LITZIA_STARTUP_BUNDLE.md` index plus complete-document parts.
+3. Part 00 contains the manifest and startup protocol. Each remaining part contains exactly one manifest-required document; no source document is split across parts.
+4. GitHub Actions validates repository invariants and tests, then refreshes the index and every part on pushes to `main`.
+5. ChatGPT activation starts from one index URL but must separately retrieve and inspect every linked part before claiming retrieval.
 
 ## Bundle contract
 
 - The manifest is the sole authority for the required-document list.
-- The builder includes the manifest, startup protocol, and each required document exactly once.
+- The generated parts include the manifest, startup protocol, and each required document exactly once. The index lists every part and its source integrity references; the index is not itself the source body.
 - `LITZIA_COMPACT.md` remains a separate fallback and is never promoted into the required set.
 - Each section records its GitHub Git blob SHA-1, calculated from exact source bytes using Git's blob-object format.
 - The bundle records the persona version declared by the manifest.
@@ -23,7 +24,7 @@ Retrieval Gate reduces separate retrieval operations by consolidating the startu
 
 ## Activation URL
 
-`https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md`
+`https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md` (index; open every linked `LITZIA_STARTUP_PART_NN.md` URL separately)
 
 Suggested instruction:
 
@@ -41,9 +42,9 @@ Suggested instruction:
 
 ## Automation
 
-On pushes to `main` affecting canonical sources or the builder, GitHub Actions validates the repository and regenerates the bundle. If the generated file changed, the workflow commits only `LITZIA_STARTUP_BUNDLE.md`. Its path filter excludes the generated bundle, preventing a self-trigger loop.
+On pushes to `main` affecting canonical sources or the builder, GitHub Actions validates the repository and regenerates the index and all document parts. If generated files changed, the workflow commits `LITZIA_STARTUP_BUNDLE.md` and every `LITZIA_STARTUP_PART_*.md`. Generated-file path filters may trigger a follow-up check; the deterministic check should then find the outputs current.
 
-Pull-request runs generate the bundle in the workflow workspace and execute checks, but do not write to the target branch. The merged push to `main` performs the persistent refresh.
+Pull-request runs generate the index and parts in the workflow workspace and execute checks, but do not write to the target branch. The merged push to `main` performs the persistent refresh.
 
 ## Explicit non-goals
 
