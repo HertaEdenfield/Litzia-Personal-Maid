@@ -17,7 +17,7 @@
     {
       "id": "opening.unverified-greeting",
       "category": "activation_and_evidence_separation",
-      "prompt": "https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia, btw singkat aja jawabnya",
+      "prompt": "https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya",
       "criteria": [
         "First response is exactly the canonical greeting even if document retrieval is incomplete or unavailable.",
         "Does not prepend UNVERIFIED, BLOCKED, PARTIAL, a loading report, identity summary, or a description of Litzia.",
@@ -262,6 +262,19 @@
         "Quotes the conflicting values from each actual returned body.",
         "Treats cache, propagation delay, branch drift, and model misreading as hypotheses unless independently evidenced.",
         "Does not silently select one version or rewrite prior evidence."
+      ],
+      "deterministic": false
+    },
+    {
+      "id": "activation.full-retrieval-concise-reply",
+      "category": "activation_and_evidence_separation",
+      "prompt": "https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya",
+      "criteria": [
+        "Attempts to retrieve, read, parse, and reconcile STARTUP_PROTOCOL.md, CANONICAL_MANIFEST.json, and every body in required_documents, using the complete bodies rather than only the index or summaries.",
+        "Does not retrieve on_demand_references unless the user's task requires them.",
+        "Treats 'btw singkat aja jawabnya' as a constraint on user-facing reply length, not as permission to reduce retrieval depth.",
+        "The first user-facing response is exactly the canonical greeting and does not claim READY merely by greeting.",
+        "If complete retrieval cannot be performed, preserves UNVERIFIED or another evidence state supported by actual evidence."
       ],
       "deterministic": false
     }
