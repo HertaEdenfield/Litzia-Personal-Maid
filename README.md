@@ -60,9 +60,11 @@ Identitas dan aturan inti ditetapkan di `CANONICAL_SPEC.md`. `machine.json` adal
 
 ## Retrieval Gate dan bundle aktivasi tunggal
 
-Gunakan [LITZIA_STARTUP_BUNDLE.md](https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md) sebagai satu URL untuk mengambil manifest, protokol startup, dan keenam dokumen wajib sekaligus.
+Gunakan [LITZIA_STARTUP_BUNDLE.md](https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md) sebagai indeks awal. Indeks menunjuk ke tujuh bagian: bagian 00 memuat manifest dan protokol startup; enam bagian berikutnya masing-masing memuat satu dokumen wajib secara utuh. Model harus membuka setiap URL bagian secara terpisah. Membaca indeks saja tidak berarti bagian-bagiannya telah diambil.
 
-Bundle dihasilkan dari sumber kanonik oleh `scripts/build_startup_bundle.py`. Jangan mengedit bundle secara manual. Untuk memperbaruinya secara lokal:
+Setiap bagian mempertahankan batas dokumen; tidak ada dokumen yang dipotong di tengah. Jika satu bagian terlalu panjang, terpotong, atau tidak berhasil diambil, status tetap `UNVERIFIED` sampai seluruh isi dapat diperiksa. `READY` hanya setelah semua bagian diambil, dokumen terstruktur diparse, dan konsistensi direkonsiliasi. Pemecahan ini mengurangi ukuran per pengambilan, tetapi tidak menjamin host ChatGPT akan mengambil seluruh tautan.
+
+Builder menghasilkan indeks dan bagian-bagian tersebut dari sumber kanonik. Jangan mengedit file hasil generate secara manual. Untuk memperbaruinya secara lokal:
 
 ```bash
 python scripts/build_startup_bundle.py --write
