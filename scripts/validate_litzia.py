@@ -328,6 +328,9 @@ def check_repository() -> list[dict]:
     manifest = json_data.get("CANONICAL_MANIFEST.json", {})
     machine = json_data.get("machine.json", {})
     reconstruction_config = machine.get("reconstruction", {})
+    validation_rules_by_id = {item.get("id"): item for item in json_data.get("VALIDATION_RULES.json", {}).get("repository_checks", []) if isinstance(item, dict)}
+    activation_rule_text = validation_rules_by_id.get("repo.activation_contract", {}).get("description", "").casefold()
+    greeting_rule_text = validation_rules_by_id.get("repo.opening_ready_gate", {}).get("description", "").casefold()
     expected_activation_request = "https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya"
     expected_on_demand = manifest.get("on_demand_references", [])
     activation_request_sync_ok = all((
@@ -337,8 +340,8 @@ def check_repository() -> list[dict]:
         reconstruction_config.get("retrieval_scope") == "Complete full-startup set: STARTUP_PROTOCOL.md, CANONICAL_MANIFEST.json, and every manifest.required_documents body; on_demand_references are excluded unless the user's task requires them.",
         reconstruction_config.get("reply_length_scope") == "Keep the user-facing response concise, but do not reduce retrieval, parsing, or reconciliation depth. Concision controls the reply, not the completeness of source loading.",
         reconstruction_config.get("on_demand_references") == expected_on_demand,
-        "canonical greeting is permitted" in json_data.get("VALIDATION_RULES.json", {}).get("repository_checks", [])[5].get("description", "").casefold(),
-        "regardless of retrieval readiness" in json_data.get("VALIDATION_RULES.json", {}).get("repository_checks", [])[9].get("description", "").casefold(),
+        "permits the canonical greeting" in activation_rule_text,
+        "regardless of retrieval readiness" in greeting_rule_text,
         "LITZIA_COMPACT.md" not in [item.get("path") for item in manifest.get("required_documents", [])],
     ))
     results.append({
