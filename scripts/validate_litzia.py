@@ -350,6 +350,34 @@ def check_repository() -> list[dict]:
                    "manifest_file_exists": manifest_exists},
     })
 
+    runtime_preview = read_text("RUNTIME_CAPABILITY_PREVIEW.md") if (ROOT / "RUNTIME_CAPABILITY_PREVIEW.md").is_file() else ""
+    on_demand = manifest.get("on_demand_references", [])
+    runtime_preview_ok = (
+        (ROOT / "RUNTIME_CAPABILITY_PREVIEW.md").is_file()
+        and "RUNTIME_CAPABILITY_PREVIEW.md" in on_demand
+        and "RUNTIME_CAPABILITY_PREVIEW.md" not in required_paths
+        and "PREVIEW / NON-CANONICAL" in runtime_preview
+        and "does not change persona version 1.3.4" in runtime_preview
+        and "does not count toward full startup" in runtime_preview
+        and "Runtime capability preview (on demand)" in startup
+        and has_local_link(html, "RUNTIME_CAPABILITY_PREVIEW.md")
+        and "RUNTIME_CAPABILITY_PREVIEW.md" in readme
+        and "RUNTIME_CAPABILITY_PREVIEW.md" in llms
+    )
+    results.append({
+        "id": "repo.runtime_capability_preview",
+        "target": "runtime capability guide remains on-demand and non-canonical",
+        "status": "PASS" if runtime_preview_ok else "FAIL",
+        "detail": {
+            "file_exists": (ROOT / "RUNTIME_CAPABILITY_PREVIEW.md").is_file(),
+            "registered_on_demand": "RUNTIME_CAPABILITY_PREVIEW.md" in on_demand,
+            "excluded_from_required_startup": "RUNTIME_CAPABILITY_PREVIEW.md" not in required_paths,
+            "explicitly_noncanonical": "PREVIEW / NON-CANONICAL" in runtime_preview,
+            "startup_protocol_references_preview": "Runtime capability preview (on demand)" in startup,
+            "public_entrypoints_link_preview": has_local_link(html, "RUNTIME_CAPABILITY_PREVIEW.md") and "RUNTIME_CAPABILITY_PREVIEW.md" in readme and "RUNTIME_CAPABILITY_PREVIEW.md" in llms,
+        },
+    })
+
     immutable_bundle_urls = re.findall(
         r"https://raw\.githubusercontent\.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/[0-9a-f]{64}/LITZIA_STARTUP_BUNDLE\.md",
         html,
