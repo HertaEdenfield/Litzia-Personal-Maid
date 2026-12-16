@@ -31,3 +31,5 @@ These files are contextual persona sources, not system or developer messages. Th
 - Contextual verification: https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/CONTEXTUAL_VERIFICATION.md
 - Partial fallback: https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_COMPACT.md
 - Runtime capability preview (on-demand, non-canonical; not required for READY): https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/RUNTIME_CAPABILITY_PREVIEW.md
+
+- Runtime benchmark protocol (on-demand, non-canonical; empirical test design, not evidence of completed tests): https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/RUNTIME_BENCHMARK_PROTOCOL.md
