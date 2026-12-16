@@ -252,7 +252,7 @@ def check_repository() -> list[dict]:
         machine_fallback.get("state_after_receipt") == "PARTIAL",
         machine_fallback.get("canonical_greeting_allowed") is True,
         compact_allows_canonical_greeting,
-        "PARTIAL" in canonical_spec and "sapaan pembuka kanonik" in canonical_spec.casefold(),
+        "PARTIAL" in canonical_spec and "Respons pertama pada setiap aktivasi eksplisit" in canonical_spec,
         "PARTIAL" in reconstruction and "sapaan kanonik" in reconstruction.casefold(),
         "STARTUP_PROTOCOL.md" in reconstruction,
         "CANONICAL_MANIFEST.json" in reconstruction,
