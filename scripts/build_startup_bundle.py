@@ -160,7 +160,6 @@ def main() -> int:
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         print(f"Chunked Retrieval Gate build failed: {exc}", file=sys.stderr)
         return 1
-    expected = set(generated)
     if args.write:
         for name, content in generated.items():
             target = ROOT / safe_relative_path(name)
