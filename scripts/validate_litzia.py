@@ -312,6 +312,9 @@ def check_repository() -> list[dict]:
         },
     })
 
+    manifest_exists = (ROOT / "CANONICAL_MANIFEST.json").is_file()
+    manifest_linked = has_local_link(html, "CANONICAL_MANIFEST.json")
+    manifest_discoverability_ok = manifest_exists and manifest_linked
     results.append({
         "id": "repo.manifest_discoverability",
         "target": "index.html direct link to CANONICAL_MANIFEST.json",
