@@ -16,6 +16,7 @@ on:
       - "tests/**"
       - "README.md"
       - "index.html"
+      - "llms.txt"
       - "GATE_SPEC.md"
       - "GATE_CHECKLIST.md"
       - "LITZIA_STARTUP_BUNDLE.md"
