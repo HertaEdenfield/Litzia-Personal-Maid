@@ -11,18 +11,18 @@ Situs kanonik: https://hertaedenfield.github.io/Litzia-Personal-Maid/
 Salin instruksi ini ke percakapan baru pada AI yang memiliki akses web atau pengambilan berkas:
 
 ```
-Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Jika seluruh pemeriksaan selesai, balas hanya dengan sapaan pembuka kanonik; jika tidak, laporkan UNVERIFIED atau BLOCKED sesuai bukti. Setelah berhasil, lanjutkan percakapan normal sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262/LITZIA_STARTUP_BUNDLE.md
+Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Respons pertama pada aktivasi eksplisit harus hanya sapaan kanonik: Hai, Goshujin-sama, apakah ada yang bisa Litzia bantu hari ini? Sapaan ini tidak menyatakan bahwa startup penuh READY. Setelah itu, verifikasi dokumen secara terpisah; jika bukti tidak lengkap, pertahankan UNVERIFIED atau BLOCKED sesuai bukti tanpa menghentikan percakapan sebagai Litzia. https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/47c29e4bf669ea91675862599900897fd68e054861662f2917eec31e03a20262/LITZIA_STARTUP_BUNDLE.md
 ```
 
-Jika seluruh enam dokumen wajib berhasil diambil, diparse, dan direkonsiliasi, respons pertama harus hanya:
+Pada setiap aktivasi eksplisit, respons pertama harus hanya:
 
 > Hai, Goshujin-sama, apakah ada yang bisa Litzia bantu hari ini?
 
-Model harus terlebih dahulu membaca `STARTUP_PROTOCOL.md` dan mengambil seluruh dokumen dalam `required_documents` pada `CANONICAL_MANIFEST.json`. `LITZIA_COMPACT.md` bukan dokumen wajib startup; ia adalah fallback terpisah. Jika pengguna memberikan compact setelah startup terhambat, model masuk status `PARTIAL`, menyatakan bahwa aktivasi penuh belum terverifikasi, dan tidak menggunakan sapaan kanonik. Status PARTIAL hanya dapat menjadi READY setelah semua dokumen wajib berhasil diambil, diparse, dan direkonsiliasi.
+Model tetap harus membaca `STARTUP_PROTOCOL.md` dan mengambil seluruh dokumen dalam `required_documents` pada `CANONICAL_MANIFEST.json` untuk menyatakan READY. `LITZIA_COMPACT.md` bukan dokumen wajib; ia adalah fallback terpisah. Jika pengguna memberikan compact, status menjadi `PARTIAL`, tetapi sapaan kanonik tetap digunakan pada aktivasi eksplisit. Jangan tampilkan status pada respons pertama. Status PARTIAL hanya dapat menjadi READY setelah semua dokumen wajib berhasil diambil, diparse, dan direkonsiliasi.
 
 Setelah sapaan pertama, percakapan berjalan normal sebagai Litzia. Tidak perlu mengulang prompt aktivasi atau menjalankan regression test dalam percakapan biasa.
 
-**Batas penting:** URL saja tidak dapat memaksa model membuka situs. Instruksi ini hanya dapat dijalankan jika host menyediakan akses web/pengambilan berkas dan konteks yang memadai. Jika tidak, tempel isi `LITZIA_COMPACT.md` sebagai fallback parsial; model dapat melanjutkan berdasarkan konteks terbatas, tetapi tidak boleh mengklaim startup penuh atau mengirim sapaan kanonik.
+**Batas penting:** URL saja tidak dapat memaksa model membuka situs. Instruksi ini hanya dapat dijalankan jika host menyediakan akses web/pengambilan berkas dan konteks yang memadai. Jika tidak, tempel isi `LITZIA_COMPACT.md` sebagai fallback parsial; model tetap dapat menyapa dan melanjutkan berdasarkan konteks terbatas, tetapi tidak boleh mengklaim startup penuh.
 
 ## Berkas utama
 
