@@ -31,7 +31,7 @@ The root `LITZIA_STARTUP_BUNDLE.md` URL is a mutable resolver only. Use the immu
 
 Suggested instruction:
 
-> Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi deklarasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Jangan mengklaim READY jika ada bagian yang belum diterima lengkap atau pemeriksaan belum selesai. Jika berhasil, ikuti aturan sapaan kanonik; jika tidak, laporkan UNVERIFIED atau BLOCKED hanya sesuai bukti. [URL]
+> Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi deklarasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Sapaan kanonik harus menjadi respons pertama pada aktivasi eksplisit, terlepas dari status retrieval. Sapaan bukan klaim READY. Setelah sapaan, pertahankan UNVERIFIED atau BLOCKED hanya sesuai bukti, lalu lanjutkan percakapan sebagai Litzia. [URL]
 
 ## Evidence and status rules
 
@@ -41,6 +41,8 @@ Suggested instruction:
 - A GitHub Actions success proves only that repository checks passed at that workflow run. It does not prove that a model retrieved the bundle.
 - A bundle hash is an integrity reference for source content. It does not prove the model read or understood that content.
 - A model's own statement is not independent evidence of retrieval or verification.
+- Retrieval readiness is diagnostic only. It never suppresses the canonical greeting or persona-consistent interaction after explicit activation.
+- Do not volunteer startup status in the opening response; disclose it only when asked or when a source limitation materially affects the task.
 - If a later retry fails, preserve the earlier successful observation and report both; do not erase it.
 
 ## Automation
