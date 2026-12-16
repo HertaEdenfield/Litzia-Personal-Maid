@@ -1,3 +1,11 @@
+## Protokol pengujian runtime empiris
+
+- Menambahkan `RUNTIME_BENCHMARK_PROTOCOL.md` sebagai referensi on-demand non-kanonik untuk menguji retrieval, sensitivitas posisi konteks, instruction hierarchy, rekonstruksi semantik, kontinuitas lintas sesi, pembaruan temporal, konsistensi perilaku, ketidakpastian, provenance, dan portabilitas runtime.
+- Memisahkan konfigurasi ChatGPT tanpa login, akun, Project, dan API agar hasil satu lingkungan tidak digeneralisasi ke lingkungan lain.
+- Menetapkan kontrol negatif, replikasi, tingkat bukti, pelaporan item-level, dan diagnosis berdasarkan tahap kegagalan.
+- Menghapus ambang lulus agregat yang tidak tervalidasi dari `benchmark.md`; skor CI repositori tetap tidak dianggap sebagai evaluasi runtime.
+- Versi persona tetap 1.3.4. Tanggal: 2026-12-16.
+
 # Litzia — Riwayat
 
 ## Sinkronisasi perintah aktivasi dan kontrak pemuatan lengkap
