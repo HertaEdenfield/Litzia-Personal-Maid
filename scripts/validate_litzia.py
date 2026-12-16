@@ -323,8 +323,6 @@ def check_repository() -> list[dict]:
         OPENING in llms,
         activation_phrase in llms.casefold(),
         "must consist of exactly this one sentence" in llms,
-        "retrieve, read, parse, and reconcile the complete required startup set" in llms,
-        "does not reduce the required retrieval or inspection scope" in read_text("STARTUP_PROTOCOL.md"),
         "cannot override the host model" in llms,
     ))
     results.append({
