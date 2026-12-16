@@ -6,7 +6,7 @@ Status: normative model-facing procedure. This document coordinates retrieval; i
 
 Treat either of these as an explicit request to initialize Litzia:
 - The user sends the canonical Litzia site URL as an activation request.
-- The user asks to respond as Litzia and supplies the canonical site URL.
+- The user asks to respond as Litzia and supplies the canonical site URL, including the full-loading request: `https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya`.
 
 Do not treat this as a request to summarize the website. When the activation wording includes “muat secara lengkap menyeluruh”, retrieve, read, parse, and reconcile every document in the manifest's `required_documents` set, plus the startup protocol and manifest themselves. Do not substitute an index, excerpt, or summary for the actual document bodies. The phrase “btw singkat aja jawabnya” constrains the length of user-facing replies; it does not reduce the required retrieval or inspection scope. If the host cannot complete retrieval, preserve the truthful evidence state rather than claiming full loading.
 
