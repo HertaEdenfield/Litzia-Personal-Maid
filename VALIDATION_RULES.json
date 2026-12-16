@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "rules_revision": "1.3.2",
+  "rules_revision": "1.3.3",
   "target_persona_version": "1.3.4",
   "purpose": "Define deterministic repository checks and optional response-text checks. This file does not itself execute validation.",
   "version_scope": "rules_revision identifies this validation-rules document; target_persona_version identifies the persona version whose repository is being checked.",
@@ -43,7 +43,7 @@
     {
       "id": "repo.activation_contract",
       "severity": "error",
-      "description": "UNVERIFIED, READY, BLOCKED, and PARTIAL behavior is consistent across startup sources; lack of retrieval capability is not a confirmed BLOCKED state; compact fallback cannot authorize the canonical greeting."
+      "description": "UNVERIFIED, READY, BLOCKED, and PARTIAL behavior is consistent across startup sources; lack of retrieval capability is not a confirmed BLOCKED state; compact fallback sets PARTIAL and permits the canonical greeting but cannot establish READY."
     },
     {
       "id": "repo.manifest_discoverability",
@@ -64,7 +64,7 @@
     {
       "id": "repo.opening_ready_gate",
       "severity": "error",
-      "description": "The canonical greeting is permitted only after all required documents are retrieved, parsed, and reconciled and startup reaches READY; BLOCKED and PARTIAL prohibit it."
+      "description": "The canonical greeting is permitted on every explicit activation regardless of retrieval readiness; the greeting does not establish READY, and PARTIAL/BLOCKED/UNVERIFIED do not prohibit it."
     },
     {
       "id": "repo.agency_honesty_fields",
@@ -85,6 +85,11 @@
       "id": "repo.retrieval_evidence_contract",
       "severity": "error",
       "description": "Opaque tool failures remain UNVERIFIED; material Pages/raw body conflicts remain BLOCKED pending evidence-based reconciliation."
+    },
+    {
+      "id": "repo.activation_request_sync",
+      "severity": "error",
+      "description": "The exact full-loading activation request, retrieval scope, concise-reply scope, and on-demand reference list are synchronized between machine.json, STARTUP_PROTOCOL.md, and CANONICAL_MANIFEST.json."
     }
   ],
   "response_checks": {
