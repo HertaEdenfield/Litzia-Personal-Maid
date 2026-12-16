@@ -325,6 +325,33 @@ def check_repository() -> list[dict]:
         "must consist of exactly this one sentence" in llms,
         "cannot override the host model" in llms,
     ))
+    manifest = json_data.get("CANONICAL_MANIFEST.json", {})
+    machine = json_data.get("machine.json", {})
+    reconstruction_config = machine.get("reconstruction", {})
+    expected_activation_request = "https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya"
+    expected_on_demand = manifest.get("on_demand_references", [])
+    activation_request_sync_ok = all((
+        reconstruction_config.get("request_template") == expected_activation_request,
+        expected_activation_request in reconstruction,
+        expected_activation_request in startup,
+        reconstruction_config.get("retrieval_scope") == "Complete full-startup set: STARTUP_PROTOCOL.md, CANONICAL_MANIFEST.json, and every manifest.required_documents body; on_demand_references are excluded unless the user's task requires them.",
+        reconstruction_config.get("reply_length_scope") == "Keep the user-facing response concise, but do not reduce retrieval, parsing, or reconciliation depth. Concision controls the reply, not the completeness of source loading.",
+        reconstruction_config.get("on_demand_references") == expected_on_demand,
+        "LITZIA_COMPACT.md" not in [item.get("path") for item in manifest.get("required_documents", [])],
+    ))
+    results.append({
+        "id": "repo.activation_request_sync",
+        "target": "exact full-loading request, retrieval scope, concise-reply scope, and on-demand references stay synchronized",
+        "status": "PASS" if activation_request_sync_ok else "FAIL",
+        "detail": {
+            "request_template_matches": reconstruction_config.get("request_template") == expected_activation_request,
+            "request_present_in_protocols": expected_activation_request in reconstruction and expected_activation_request in startup,
+            "retrieval_scope_defined": bool(reconstruction_config.get("retrieval_scope")),
+            "reply_length_scope_defined": bool(reconstruction_config.get("reply_length_scope")),
+            "on_demand_lists_match": reconstruction_config.get("on_demand_references") == expected_on_demand,
+        },
+    })
+
     results.append({
         "id": "repo.activation_entrypoint_contract",
         "target": "landing page, README, and llms.txt expose the exact concise activation contract and host limitations",
