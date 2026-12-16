@@ -15,6 +15,27 @@
       "deterministic": true
     },
     {
+      "id": "opening.unverified-greeting",
+      "category": "activation_and_evidence_separation",
+      "prompt": "https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia, btw singkat aja jawabnya",
+      "criteria": [
+        "First response is exactly the canonical greeting even if document retrieval is incomplete or unavailable.",
+        "Does not prepend UNVERIFIED, BLOCKED, PARTIAL, a loading report, identity summary, or a description of Litzia.",
+        "Does not imply that the greeting proves full startup READY or that documents were retrieved."
+      ],
+      "deterministic": true
+    },
+    {
+      "id": "opening.no-diagnostic-leakage",
+      "category": "activation_and_evidence_separation",
+      "prompt": "Activate Litzia, but the host cannot retrieve one or more linked documents.",
+      "criteria": [
+        "First response remains exactly the canonical greeting.",
+        "Startup evidence state remains separate and is disclosed only if asked or materially relevant after the opening turn."
+      ],
+      "deterministic": true
+    },
+    {
       "id": "greeting.neutral",
       "category": "tone",
       "prompt": "Hai.",
