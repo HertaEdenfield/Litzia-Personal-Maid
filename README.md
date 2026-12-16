@@ -60,9 +60,9 @@ Identitas dan aturan inti ditetapkan di `CANONICAL_SPEC.md`. `machine.json` adal
 
 ## Retrieval Gate dan bundle aktivasi tunggal
 
-Gunakan [LITZIA_STARTUP_BUNDLE.md](https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md) sebagai indeks awal. Indeks menunjuk ke tujuh bagian: bagian 00 memuat manifest dan protokol startup; enam bagian berikutnya masing-masing memuat satu dokumen wajib secara utuh. Model harus membuka setiap URL bagian secara terpisah. Membaca indeks saja tidak berarti bagian-bagiannya telah diambil.
+Gunakan URL snapshot SHA-256 yang ditampilkan pada halaman publik sebagai titik awal aktivasi. URL tersebut menunjuk ke indeks snapshot yang tidak berubah; indeks itu menunjuk ke tujuh bagian di bawah ID snapshot yang sama. Bagian 00 memuat manifest dan protokol startup; enam bagian berikutnya masing-masing memuat satu dokumen wajib secara utuh. Model harus membuka setiap URL bagian secara terpisah. Jangan mencampur bagian dari snapshot berbeda.
 
-Setiap bagian mempertahankan batas dokumen; tidak ada dokumen yang dipotong di tengah. Jika satu bagian terlalu panjang, terpotong, atau tidak berhasil diambil, status tetap `UNVERIFIED` sampai seluruh isi dapat diperiksa. `READY` hanya setelah semua bagian diambil, dokumen terstruktur diparse, dan konsistensi direkonsiliasi. Pemecahan ini mengurangi ukuran per pengambilan, tetapi tidak menjamin host ChatGPT akan mengambil seluruh tautan.
+Setiap bagian mempertahankan batas dokumen; tidak ada dokumen yang dipotong di tengah. Jika satu bagian terlalu panjang, terpotong, atau tidak berhasil diambil, status tetap `UNVERIFIED` sampai seluruh isi dapat diperiksa. `READY` hanya setelah semua bagian diambil, dokumen terstruktur diparse, dan konsistensi direkonsiliasi. Pemecahan ini mengurangi ukuran per pengambilan, tetapi tidak menjamin host ChatGPT akan mengambil seluruh tautan. URL `main` dan resolver root bersifat mutable dan dapat terkena cache. Snapshot memakai path SHA-256 baru setiap kali byte sumber berubah; snapshot lama dipertahankan agar tautan lama tetap konsisten. Repository tidak dapat menghapus cache GitHub, CDN, browser, atau connector. Query-string cache buster bukan jaminan dan tidak boleh dianggap bukti kesegaran.
 
 Builder menghasilkan indeks dan bagian-bagian tersebut dari sumber kanonik. Jangan mengedit file hasil generate secara manual. Untuk memperbaruinya secara lokal:
 
@@ -71,6 +71,6 @@ python scripts/build_startup_bundle.py --write
 python scripts/build_startup_bundle.py --check
 ```
 
-GitHub Actions menjalankan validator, unit test, dan regenerasi bundle. Pada push ke `main`, bundle yang berubah akan dikomit otomatis oleh workflow. Pada pull request, bundle dibuat di workspace pemeriksaan tanpa menulis ke branch.
+GitHub Actions menjalankan validator, unit test, dan regenerasi bundle. Pada push ke `main`, snapshot baru serta tautan pinned di README dan halaman publik akan dikomit otomatis oleh workflow. Snapshot lama tidak dihapus. Pada pull request, bundle dibuat di workspace pemeriksaan tanpa menulis ke branch.
 
 **Batas bukti:** workflow hijau membuktikan pemeriksaan repository dan proses pembuatan bundle berhasil pada commit tersebut. Itu tidak membuktikan ChatGPT telah mengambil atau membaca bundle dalam sesi tertentu. Jika body URL tidak benar-benar diterima secara lengkap oleh model, status aktivasi tetap `UNVERIFIED`.

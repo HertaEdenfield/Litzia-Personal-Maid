@@ -7,9 +7,9 @@ Retrieval Gate reduces separate retrieval operations by consolidating the startu
 ## Components
 
 1. Canonical sources: `CANONICAL_MANIFEST.json`, `STARTUP_PROTOCOL.md`, and the manifest's `required_documents`.
-2. Builder: `scripts/build_startup_bundle.py` validates source relationships and deterministically renders a compact `LITZIA_STARTUP_BUNDLE.md` index plus complete-document parts.
+2. Builder: `scripts/build_startup_bundle.py` validates source relationships and deterministically renders a small mutable resolver plus an immutable SHA-256 snapshot index and complete-document parts under `startup-bundles/<sha256>/`.
 3. Part 00 contains the manifest and startup protocol. Each remaining part contains exactly one manifest-required document; no source document is split across parts.
-4. GitHub Actions validates repository invariants and tests, then refreshes the index and every part on pushes to `main`.
+4. GitHub Actions validates repository invariants and tests, then publishes a new snapshot when source bytes change. Existing snapshot paths are retained and never overwritten.
 5. ChatGPT activation starts from one index URL but must separately retrieve and inspect every linked part before claiming retrieval.
 
 ## Bundle contract
@@ -20,11 +20,14 @@ Retrieval Gate reduces separate retrieval operations by consolidating the startu
 - Each section records its GitHub Git blob SHA-1, calculated from exact source bytes using Git's blob-object format.
 - The bundle records the persona version declared by the manifest.
 - The builder rejects unsafe paths, duplicate paths, missing files, invalid `machine.json`, disagreement between manifest and machine required paths, and disagreement between current persona-version declarations in manifest, machine data, and canonical specification.
-- The generated file is deterministic; it contains no wall-clock timestamp or self-referential commit identifier.
+- Generated files are deterministic; the snapshot ID is SHA-256 over ordered source paths and exact bytes, with length delimiters.
+- The root index is a mutable resolver only. Snapshot indexes and parts live under a SHA-256 path and are never overwritten by the builder.
+- The builder updates README.md and index.html to point directly to the new pinned snapshot. Older snapshots remain available for cached and previously shared links.
+- Query-string cache busters are best-effort only. This design does not purge GitHub, CDN, browser, or connector caches.
 
 ## Activation URL
 
-`https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md` (index; open every linked `LITZIA_STARTUP_PART_NN.md` URL separately)
+The root `LITZIA_STARTUP_BUNDLE.md` URL is a mutable resolver only. Use the immutable snapshot URL published in README.md and index.html; open the snapshot index and every linked part separately.
 
 Suggested instruction:
 
@@ -42,7 +45,7 @@ Suggested instruction:
 
 ## Automation
 
-On pushes to `main` affecting canonical sources or the builder, GitHub Actions validates the repository and regenerates the index and all document parts. If generated files changed, the workflow commits `LITZIA_STARTUP_BUNDLE.md` and every `LITZIA_STARTUP_PART_*.md`. Generated-file path filters may trigger a follow-up check; the deterministic check should then find the outputs current.
+On pushes to `main` affecting canonical sources or the builder, GitHub Actions validates the repository, generates a content-addressed snapshot, updates the mutable resolver and public activation links, and commits the new snapshot files. Older snapshot directories are retained.
 
 Pull-request runs generate the index and parts in the workflow workspace and execute checks, but do not write to the target branch. The merged push to `main` performs the persistent refresh.
 

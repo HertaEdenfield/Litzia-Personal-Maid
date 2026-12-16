@@ -30,6 +30,17 @@ The GitHub Pages site and the raw repository are two retrieval routes to the sam
 
 The raw-file route is a retrieval fallback, not a second authority. The repository's `main` branch is the fallback target. Check all available version declarations and source consistency before declaring readiness; if Pages and raw copies disagree materially, remain blocked rather than combining incompatible versions.
 
+### Cache and immutable snapshot policy
+
+The mutable `main`-branch URLs and top-level `LITZIA_STARTUP_BUNDLE.md` resolver may be served from caches at different times. They are discovery pointers, not immutable evidence of the latest source state. The preferred startup entry is the content-addressed snapshot URL published by the current public activation page. Its path includes a SHA-256 snapshot ID derived from the exact ordered paths and bytes of the manifest, startup protocol, and required documents. Every part in that snapshot uses the same ID and immutable path; the builder never overwrites or deletes previously published snapshots.
+
+1. Open the pinned snapshot index and record its complete SHA-256 snapshot ID and persona version.
+2. Retrieve only the part URLs listed by that snapshot index. Confirm every part reports the same snapshot ID. Never combine parts from the mutable `main` branch, another snapshot ID, or a previous session.
+3. If a mutable URL and a pinned snapshot disagree, preserve both observations. Do not decide which is current from retrieval order alone; report the mismatch and keep `UNVERIFIED` until the current pinned entrypoint is established.
+4. A query-string cache buster may be attempted, but it is not a guarantee: a connector may strip query parameters or a cache may ignore them. A changed URL is not proof that returned bytes are fresh.
+5. GitHub, CDN, browser, and connector caches cannot be purged by this repository. Content-addressed URLs avoid overwriting an existing resource, so changed source bytes receive a new URL while old URLs remain reproducible. A stale resolver can still point to an older, internally consistent snapshot; do not call it the latest snapshot without comparison to the current public activation link.
+6. If a retrieval tool canonicalizes or rewrites the requested URL, record both requested and returned URLs. Do not claim that a query parameter bypassed cache unless returned content or metadata independently demonstrates it.
+
 ## 3. Required startup sequence
 
 Before sending the canonical opening greeting:

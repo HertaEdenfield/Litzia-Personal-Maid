@@ -34,25 +34,42 @@ class BundleBuilderTests(unittest.TestCase):
             "version": "1.0", "reconstruction": {"files": ["CANONICAL_SPEC.md", "machine.json"]}
         }), encoding="utf-8")
 
-    def test_outputs_are_deterministic_and_preserve_document_boundaries(self):
+    def test_outputs_are_deterministic_and_use_immutable_snapshot_paths(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             self.make_sources(root)
             first = builder.render_outputs(root)
             self.assertEqual(first, builder.render_outputs(root))
-            self.assertEqual(set(first), {
-                "LITZIA_STARTUP_BUNDLE.md",
-                "LITZIA_STARTUP_PART_00.md",
-                "LITZIA_STARTUP_PART_01.md",
-                "LITZIA_STARTUP_PART_02.md",
-            })
-            self.assertIn("STARTUP_PROTOCOL.md", first["LITZIA_STARTUP_PART_00.md"])
-            self.assertIn("CANONICAL_MANIFEST.json", first["LITZIA_STARTUP_PART_00.md"])
-            self.assertIn("SOURCE FILE: CANONICAL_SPEC.md", first["LITZIA_STARTUP_PART_01.md"])
-            self.assertIn("SOURCE FILE: machine.json", first["LITZIA_STARTUP_PART_02.md"])
-            self.assertIn("LITZIA_STARTUP_PART_00.md", first["LITZIA_STARTUP_BUNDLE.md"])
-            self.assertIn("must separately open all listed part URLs", first["LITZIA_STARTUP_BUNDLE.md"])
+            self.assertIn("LITZIA_STARTUP_BUNDLE.md", first)
+            snapshot_paths = [p for p in first if p.startswith("startup-bundles/")]
+            self.assertEqual(len(snapshot_paths), 4)
+            snapshot_ids = {p.split("/")[1] for p in snapshot_paths}
+            self.assertEqual(len(snapshot_ids), 1)
+            snapshot_id = next(iter(snapshot_ids))
+            self.assertEqual(len(snapshot_id), 64)
+            index = first[f"startup-bundles/{snapshot_id}/LITZIA_STARTUP_BUNDLE.md"]
+            part00 = first[f"startup-bundles/{snapshot_id}/LITZIA_STARTUP_PART_00.md"]
+            part01 = first[f"startup-bundles/{snapshot_id}/LITZIA_STARTUP_PART_01.md"]
+            part02 = first[f"startup-bundles/{snapshot_id}/LITZIA_STARTUP_PART_02.md"]
+            self.assertIn(snapshot_id, index)
+            self.assertIn(f"startup-bundles/{snapshot_id}/LITZIA_STARTUP_PART_00.md", index)
+            self.assertIn("CANONICAL_MANIFEST.json", part00)
+            self.assertIn("STARTUP_PROTOCOL.md", part00)
+            self.assertIn("SOURCE FILE: CANONICAL_SPEC.md", part01)
+            self.assertIn("SOURCE FILE: machine.json", part02)
+            self.assertIn(snapshot_id, first["LITZIA_STARTUP_BUNDLE.md"])
             self.assertNotIn("LITZIA_COMPACT.md", "".join(first.values()))
+
+    def test_source_change_creates_a_new_immutable_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.make_sources(root)
+            first = builder.render_outputs(root)
+            (root / "STARTUP_PROTOCOL.md").write_text("# Startup changed\n", encoding="utf-8")
+            second = builder.render_outputs(root)
+            first_id = next(p.split("/")[1] for p in first if p.startswith("startup-bundles/"))
+            second_id = next(p.split("/")[1] for p in second if p.startswith("startup-bundles/"))
+            self.assertNotEqual(first_id, second_id)
 
     def test_rejects_persona_version_mismatch(self):
         with tempfile.TemporaryDirectory() as temp:

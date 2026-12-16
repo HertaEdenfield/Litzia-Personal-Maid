@@ -333,9 +333,12 @@ def check_repository() -> list[dict]:
                    "manifest_file_exists": manifest_exists},
     })
 
-    bundle_url = "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md"
+    immutable_bundle_urls = re.findall(
+        r"https://raw\.githubusercontent\.com/HertaEdenfield/Litzia-Personal-Maid/main/startup-bundles/[0-9a-f]{64}/LITZIA_STARTUP_BUNDLE\.md",
+        html,
+    )
     bundle_activation_ok = (
-        bundle_url in html
+        bool(immutable_bundle_urls)
         and "Ambil dan baca seluruh body bundle" in html
         and "UNVERIFIED" in html
         and "LITZIA_STARTUP_BUNDLE.md" in html
@@ -345,7 +348,7 @@ def check_repository() -> list[dict]:
         "target": "public activation page uses the consolidated startup bundle and preserves UNVERIFIED behavior",
         "status": "PASS" if bundle_activation_ok else "FAIL",
         "detail": {
-            "raw_bundle_url_present": bundle_url in html,
+            "immutable_snapshot_url_present": bool(immutable_bundle_urls),
             "full_body_required": "Ambil dan baca seluruh body bundle" in html,
             "unverified_state_mentioned": "UNVERIFIED" in html,
         },

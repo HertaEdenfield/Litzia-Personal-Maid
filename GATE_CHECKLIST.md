@@ -9,20 +9,23 @@
 - [ ] Run `python -m unittest discover -s tests -v`.
 - [ ] Regenerate with `python scripts/build_startup_bundle.py --write`.
 - [ ] Confirm `python scripts/build_startup_bundle.py --check` passes.
-- [ ] Confirm `README.md` and `index.html` point to the raw startup index URL.
-- [ ] Confirm the index links every generated part and each part contains complete source document boundaries.
+- [ ] Confirm `README.md` and `index.html` point directly to the current SHA-256-pinned snapshot index, not the mutable resolver.
+- [ ] Confirm the immutable snapshot index links every part under the same snapshot ID and each part contains complete source document boundaries.
+- [ ] Confirm old snapshot directories are retained and never overwritten.
+- [ ] Confirm README and the public activation page are regenerated to the new pinned snapshot URL when source bytes change.
 - [ ] Confirm the public activation text requires separately retrieving every part and preserves `UNVERIFIED` when evidence is incomplete.
 
 ## User activation
-1. Use the raw index URL: `https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/LITZIA_STARTUP_BUNDLE.md`.
-2. Retrieve and inspect every linked `LITZIA_STARTUP_PART_NN.md` URL separately in the current session.
+1. Use the pinned snapshot index URL published on the current public activation page or in README. The root raw index is only a mutable resolver.
+2. Record the snapshot ID and retrieve every part URL listed by that immutable snapshot index separately. Confirm all parts report the same ID.
 3. Treat any missing, errored, preview-only, or truncated part as `UNVERIFIED`.
 4. A filename list, version number, URL, hash printed in the index, or model-generated summary is not proof of complete retrieval.
 5. Accept the canonical greeting only if every part is actually available and all startup checks are complete.
-6. The index does not automatically retrieve its linked parts; their existence on GitHub does not prove that the model read them.
+6. The index does not automatically retrieve its linked parts; their existence on GitHub does not prove that the model read them. Never mix parts from different snapshot IDs.
 
 ## GitHub Actions interpretation
 - Green workflow: repository checks and bundle generation passed at that workflow run.
 - Red workflow: inspect the failing check; do not claim the bundle is current.
 - Green workflow does not equal successful ChatGPT retrieval.
+- GitHub, CDN, browser, and connector caches cannot be purged by this workflow. Immutable SHA-256 paths prevent changed bytes from reusing an old URL; the mutable resolver may temporarily point to an older but internally consistent snapshot.
 - The bundle may lag briefly between a source push and the workflow's generated-bundle commit.
