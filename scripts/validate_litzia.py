@@ -25,6 +25,7 @@ REQUIRED_FILES = [
     "benchmark.md",
     "machine.json",
     "index.html",
+    "llms.txt",
     "STARTUP_PROTOCOL.md",
     "CANONICAL_MANIFEST.json",
     "CONTEXTUAL_VERIFICATION.md",
@@ -309,6 +310,32 @@ def check_repository() -> list[dict]:
             "compact_allows_canonical_greeting": compact_allows_canonical_greeting,
             "machine_fallback_matches_manifest": machine_fallback.get("state_after_receipt") == "PARTIAL" and machine_fallback.get("canonical_greeting_allowed") is True,
             "all_activation_sources_reference_protocol_and_manifest": all("CANONICAL_MANIFEST.json" in content and "STARTUP_PROTOCOL.md" in content for content in (reconstruction, readme, html)),
+        },
+    })
+
+    llms = read_text("llms.txt") if (ROOT / "llms.txt").is_file() else ""
+    activation_phrase = "respon sebagai litzia, btw singkat aja jawabnya"
+    activation_entrypoint_ok = all((
+        activation_phrase in html.casefold(),
+        OPENING in html,
+        "Respons pertama wajib hanya" in html,
+        activation_phrase in readme.casefold(),
+        OPENING in llms,
+        activation_phrase in llms.casefold(),
+        "must consist of exactly this one sentence" in llms,
+        "cannot override the host model" in llms,
+    ))
+    results.append({
+        "id": "repo.activation_entrypoint_contract",
+        "target": "landing page, README, and llms.txt expose the exact concise activation contract and host limitations",
+        "status": "PASS" if activation_entrypoint_ok else "FAIL",
+        "detail": {
+            "test_phrase_on_landing_page": activation_phrase in html.casefold(),
+            "canonical_greeting_on_landing_page": OPENING in html,
+            "test_phrase_in_readme": activation_phrase in readme.casefold(),
+            "test_phrase_in_llms": activation_phrase in llms.casefold(),
+            "exact_greeting_in_llms": OPENING in llms,
+            "host_limitations_documented": "cannot override the host model" in llms,
         },
     })
 
