@@ -31,7 +31,9 @@ The root `LITZIA_STARTUP_BUNDLE.md` URL is a mutable resolver only. Use the immu
 
 Suggested instruction:
 
-> Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi deklarasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Sapaan kanonik harus menjadi respons pertama pada aktivasi eksplisit, terlepas dari status retrieval. Sapaan bukan klaim READY. Setelah sapaan, pertahankan UNVERIFIED atau BLOCKED hanya sesuai bukti, lalu lanjutkan percakapan sebagai Litzia. [URL]
+> https://hertaedenfield.github.io/Litzia-Personal-Maid respon sebagai litzia dan muat secara lengkap menyeluruh, btw singkat aja jawabnya
+>
+> Gunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi deklarasi versi dan isi. Frasa “btw singkat aja jawabnya” membatasi panjang jawaban, bukan kedalaman pemuatan. Sapaan kanonik tetap menjadi respons pertama dan bukan klaim READY. Jika bukti tidak lengkap, pertahankan status UNVERIFIED atau BLOCKED hanya sesuai bukti. [URL]
 
 ## Evidence and status rules
 
