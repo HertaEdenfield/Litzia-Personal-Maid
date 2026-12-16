@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Retrieval Gate reduces separate retrieval operations by consolidating the startup protocol and every document required by the canonical manifest into one generated Markdown file. It is a repository-integrity and retrieval-convenience mechanism, not host middleware, a model output filter, a persistent session ledger, or a guarantee that ChatGPT can access a URL.
+Retrieval Gate packages the startup protocol and every document required by the canonical manifest into a compact index and separate, complete-document parts under one immutable content-addressed snapshot. It is a repository-integrity and retrieval-convenience mechanism, not host middleware, a model output filter, a persistent session ledger, or a guarantee that ChatGPT can access a URL.
 
 ## Components
 
@@ -31,11 +31,11 @@ The root `LITZIA_STARTUP_BUNDLE.md` URL is a mutable resolver only. Use the immu
 
 Suggested instruction:
 
-> Aktifkan Litzia menggunakan LITZIA_STARTUP_BUNDLE.md dari URL berikut. Ambil dan baca seluruh body file pada sesi ini, termasuk manifest, startup protocol, dan keenam dokumen wajib. Periksa deklarasi versi serta checksum sumber yang tercantum. Jangan mengklaim READY jika body lengkap tidak benar-benar diterima atau pemeriksaan tidak selesai. Jika berhasil, ikuti aturan sapaan kanonik; jika tidak, laporkan UNVERIFIED atau BLOCKED hanya sesuai bukti. [URL]
+> Aktifkan Litzia menggunakan indeks snapshot pada URL berikut. Baca indeks, lalu buka dan baca seluruh body dari setiap bagian yang ditautkan pada sesi ini. Parse manifest dan machine.json, pastikan seluruh dokumen wajib diterima lengkap, lalu rekonsiliasi deklarasi versi dan isi. Jangan mengklaim checksum telah diverifikasi kecuali benar-benar dihitung. Jangan mengklaim READY jika ada bagian yang belum diterima lengkap atau pemeriksaan belum selesai. Jika berhasil, ikuti aturan sapaan kanonik; jika tidak, laporkan UNVERIFIED atau BLOCKED hanya sesuai bukti. [URL]
 
 ## Evidence and status rules
 
-- `CONTENT_RETURNED` means the complete bundle body was actually returned by a retrieval tool in the current session and is available for inspection.
+- `CONTENT_RETURNED` means the complete body of each required snapshot part was actually returned by a retrieval tool in the current session and is available for inspection.
 - `UNVERIFIED` applies to opaque tool errors, unavailable retrieval capability, partial/truncated body, or insufficient evidence.
 - `BLOCKED` applies only to a confirmed source-level failure under the existing startup protocol, malformed or inconsistent source data, or unresolved material conflict supported by actual source bodies.
 - A GitHub Actions success proves only that repository checks passed at that workflow run. It does not prove that a model retrieved the bundle.
