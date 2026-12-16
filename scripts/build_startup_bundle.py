@@ -9,6 +9,8 @@ MANIFEST_NAME = "CANONICAL_MANIFEST.json"
 STARTUP_NAME = "STARTUP_PROTOCOL.md"
 INDEX_NAME = "LITZIA_STARTUP_BUNDLE.md"
 PART_PREFIX = "LITZIA_STARTUP_PART_"
+SNAPSHOT_ROOT = "startup-bundles"
+LEGACY_PART_RE = re.compile(r"^LITZIA_STARTUP_PART_\\d+\\.md$")
 BT = chr(96)
 
 def git_blob_sha1(data: bytes) -> str:
@@ -58,6 +60,17 @@ def load_sources(root: Path = ROOT):
 
 def render_outputs(root: Path = ROOT) -> dict[str, str]:
     manifest, required, sources = load_sources(root)
+    digest = hashlib.sha256()
+    digest.update(b"Litzia startup snapshot v1\\0")
+    for source_name, source_data in sources:
+        name_bytes = source_name.encode("utf-8")
+        digest.update(len(name_bytes).to_bytes(8, "big"))
+        digest.update(name_bytes)
+        digest.update(len(source_data).to_bytes(8, "big"))
+        digest.update(source_data)
+    snapshot_id = digest.hexdigest()
+    snapshot_dir = f"{SNAPSHOT_ROOT}/{snapshot_id}"
+    base = f"https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/{snapshot_dir}/"
     groups = [[sources[0], sources[1]], *[[item] for item in sources[2:]]]
     outputs = {}
     part_names = []
@@ -67,6 +80,8 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
         lines = [
             f"# Litzia Startup Part {index:02d}", "",
             f"- Persona version: **{manifest['persona_version']}**",
+            f"- Snapshot ID: {BT}{snapshot_id}{BT}",
+            "- Cache policy: immutable content-addressed path; do not substitute a mutable main-branch file.",
             "- Retrieval rule: inspect the complete body of this part in the current session.",
             "- This part is one segment of a multi-part startup; it cannot establish READY by itself.", ""
         ]
@@ -81,9 +96,8 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
                 f"- UTF-8 bytes: {len(data)}", "",
                 f"{fence}{language}", source_text.rstrip("\n"), fence, ""
             ])
-        outputs[filename] = "\n".join(lines).rstrip() + "\n"
+        outputs[f"{snapshot_dir}/{filename}"] = "\n".join(lines).rstrip() + "\n"
 
-    base = "https://raw.githubusercontent.com/HertaEdenfield/Litzia-Personal-Maid/main/"
     lines = [
         "<!-- GENERATED FILE. DO NOT EDIT BY HAND. Run: python scripts/build_startup_bundle.py --write -->",
         "# Litzia Startup Bundle — Retrieval Index", "",
@@ -109,7 +123,21 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
     lines.extend(["", "## Honest status rule", "",
         "READY requires complete current-session body retrieval for every part, successful parsing of structured sources, and completed reconciliation. Partial body, tool error, missing retrieval capability, or an unattempted part means UNVERIFIED. Use BLOCKED only under the explicit source/parse/conflict conditions in STARTUP_PROTOCOL.md. A model-facing instruction cannot guarantee that a host will retrieve every linked part.", "",
         "Activation remains possible with one initial URL, but the model must separately open all listed part URLs. Do not claim that opening this index automatically retrieves its linked parts.", ""])
-    outputs[INDEX_NAME] = "\n".join(lines)
+    snapshot_index_url = f"{base}{INDEX_NAME}"
+    outputs[f"{snapshot_dir}/{INDEX_NAME}"] = "\n".join(lines) + "\n"
+    resolver_lines = [
+        "<!-- GENERATED FILE. DO NOT EDIT BY HAND. Run: python scripts/build_startup_bundle.py --write -->",
+        "# Litzia Startup Bundle — Current Snapshot Resolver", "",
+        f"- Persona version: **{manifest['persona_version']}**",
+        f"- Current snapshot ID (SHA-256): {BT}{snapshot_id}{BT}",
+        "- This resolver is a mutable pointer. For reproducible retrieval, open the immutable snapshot URL below.",
+        "- Immutable snapshot paths are content-addressed and are never overwritten by the builder.",
+        "- A stale cached resolver may point to an older snapshot, but that snapshot remains internally consistent; compare its snapshot ID and persona version before use.", "",
+        "## Immutable snapshot", "",
+        f"[Open pinned startup index]({snapshot_index_url})", "",
+        "Do not combine parts from different snapshot IDs. If the latest pointer cannot be verified, report UNVERIFIED rather than guessing."
+    ]
+    outputs[INDEX_NAME] = "\n".join(resolver_lines) + "\n"
     return outputs
 
 def render_bundle(root: Path = ROOT) -> str:
@@ -127,13 +155,15 @@ def main() -> int:
         print(f"Chunked Retrieval Gate build failed: {exc}", file=sys.stderr)
         return 1
     expected = set(generated)
-    existing_parts = {p.name for p in ROOT.glob(f"{PART_PREFIX}*.md")}
+    existing_parts = {p.name for p in ROOT.glob(f"{PART_PREFIX}*.md") if LEGACY_PART_RE.match(p.name)}
     if args.write:
         for name, content in generated.items():
-            (ROOT / name).write_text(content, encoding="utf-8", newline="\n")
+            target = ROOT / safe_relative_path(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8", newline="\n")
         for stale in existing_parts - expected:
             (ROOT / stale).unlink()
-        print(f"Generated {len(generated)} files: compact index and {len(generated)-1} complete-document parts.")
+        print(f"Generated mutable resolver and {len(generated)-1} immutable snapshot files; older snapshots are retained.")
         return 0
     stale_content = [name for name, content in generated.items()
                      if not (ROOT / name).is_file() or (ROOT / name).read_text(encoding="utf-8") != content]
