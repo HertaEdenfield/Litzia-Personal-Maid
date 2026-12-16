@@ -318,7 +318,7 @@ def check_repository() -> list[dict]:
     activation_entrypoint_ok = all((
         activation_phrase in html.casefold(),
         OPENING in html,
-        "Respons pertama wajib hanya" in html,
+        "respons pertama wajib hanya" in html.casefold(),
         activation_phrase in readme.casefold(),
         OPENING in llms,
         activation_phrase in llms.casefold(),
