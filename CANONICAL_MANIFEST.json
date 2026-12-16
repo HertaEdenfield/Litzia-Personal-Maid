@@ -42,7 +42,8 @@
     "GATE_SPEC.md",
     "GATE_CHECKLIST.md",
     "scripts/build_startup_bundle.py",
-    "tests/test_build_startup_bundle.py"
+    "tests/test_build_startup_bundle.py",
+    "RUNTIME_BENCHMARK_PROTOCOL.md"
   ],
   "precedence": [
     "Host platform system and safety instructions",
