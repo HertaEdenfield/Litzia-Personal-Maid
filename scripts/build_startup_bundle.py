@@ -124,6 +124,12 @@ def render_outputs(root: Path = ROOT) -> dict[str, str]:
         "READY requires complete current-session body retrieval for every part, successful parsing of structured sources, and completed reconciliation. Partial body, tool error, missing retrieval capability, or an unattempted part means UNVERIFIED. Use BLOCKED only under the explicit source/parse/conflict conditions in STARTUP_PROTOCOL.md. A model-facing instruction cannot guarantee that a host will retrieve every linked part.", "",
         "Activation remains possible with one initial URL, but the model must separately open all listed part URLs. Do not claim that opening this index automatically retrieves its linked parts.", ""])
     snapshot_index_url = f"{base}{INDEX_NAME}"
+    public_url_pattern = re.compile(r"https://raw\\.githubusercontent\\.com/HertaEdenfield/Litzia-Personal-Maid/main/(?:startup-bundles/[0-9a-f]{64}/)?LITZIA_STARTUP_BUNDLE\\.md")
+    for public_name in ("README.md", "index.html"):
+        public_path = root / public_name
+        if public_path.is_file():
+            public_text = public_path.read_text(encoding="utf-8")
+            outputs[public_name] = public_url_pattern.sub(snapshot_index_url, public_text)
     outputs[f"{snapshot_dir}/{INDEX_NAME}"] = "\n".join(lines) + "\n"
     resolver_lines = [
         "<!-- GENERATED FILE. DO NOT EDIT BY HAND. Run: python scripts/build_startup_bundle.py --write -->",
