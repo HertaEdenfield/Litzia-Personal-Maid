@@ -8,6 +8,10 @@ This checklist separates repository integrity from live persona behavior. A chec
 - [ ] JSON files parse successfully.
 - [ ] Persona version matches across `CANONICAL_SPEC.md`, `machine.json`, and `index.html`.
 - [ ] The exact first-response sentence matches across canonical documents.
+- [ ] The full-loading activation request and retrieval scope match between machine.json, startup protocol, manifest, and public entrypoints.
+- [ ] The concise-reply instruction limits response length without reducing required document retrieval or reconciliation.
+- [ ] READY is evidence-based, while the canonical greeting remains permitted in every evidence state.
+- [ ] The machine and manifest on-demand reference lists match exactly.
 - [ ] Regression test IDs are unique and every case has a prompt and criteria.
 - [ ] GitHub Actions validation workflow passes on the intended commit.
 
