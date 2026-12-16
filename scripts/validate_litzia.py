@@ -23,6 +23,7 @@ REQUIRED_FILES = [
     "LITZIA_COMPACT.md",
     "HISTORY.md",
     "benchmark.md",
+    "RUNTIME_BENCHMARK_PROTOCOL.md",
     "machine.json",
     "index.html",
     "llms.txt",
